@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -48,6 +49,19 @@ export default async function ContactPage({
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10">
+              <Image
+                src="/images/division-studios.jpg"
+                alt="ADXverse studio architectural visual direction"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/80 via-transparent to-transparent" />
+              <p className="absolute bottom-4 left-5 font-serif text-base italic text-[#F2DA83]">
+                170/1 AJC Bose Road · Kolkata
+              </p>
+            </div>
             <div className="surface-panel rounded-xl p-6 sm:p-7">
               <h2 className="font-display text-xs uppercase tracking-[0.2em] text-[#E7C96D]">
                 Official Office Address

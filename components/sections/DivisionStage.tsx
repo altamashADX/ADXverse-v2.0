@@ -85,20 +85,20 @@ export function DivisionStage() {
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-8 pb-14">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-              (02) — Five Equal Divisions
+            <p className="font-serif text-lg italic text-[#E7C96D]">
+              Five equal divisions
             </p>
-            <h2 className="mt-5 font-display text-[clamp(2.4rem,5.2vw,4.8rem)] font-light leading-[0.98] tracking-[-0.04em] text-white">
+            <h2 className="mt-3 font-display text-[clamp(2.3rem,4.9vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
               Move across the{" "}
-              <span className="font-serif italic font-normal text-gold-gradient">
+              <span className="font-serif font-normal italic text-gold-gradient">
                 ecosystem.
               </span>
             </h2>
           </div>
 
-          <div className="max-w-xs font-mono text-[10.5px] leading-[1.7] uppercase tracking-[0.14em] text-[#9A9FA8]">
-            Hover any division to reveal its architectural world · Concept
-            direction imagery.
+          <div className="max-w-xs text-[13.5px] font-light leading-[1.7] text-[#9A9FA8]">
+            Hover any division to preview its world. Each division operates with
+            equal strategic authority.
           </div>
         </div>
 
@@ -127,7 +127,7 @@ export function DivisionStage() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-            <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2DA83]">
+            <span className="absolute bottom-3 left-4 font-serif text-sm italic text-[#F2DA83]">
               {active.index} · {active.name}
             </span>
           </div>
@@ -160,15 +160,15 @@ export function DivisionStage() {
                   </div>
 
                   <span
-                    className={`font-mono text-sm tracking-[0.2em] transition-colors lg:col-span-2 ${
+                    className={`text-sm font-medium tabular-nums transition-colors lg:col-span-2 ${
                       isActive ? "text-[#E7C96D]" : "text-[#787E8A]"
                     }`}
                   >
-                    /{division.index}
+                    {division.index}
                   </span>
 
                   <h3
-                    className={`font-display text-[clamp(2rem,4.4vw,4rem)] font-light leading-none tracking-[-0.035em] transition-all duration-300 lg:col-span-5 ${
+                    className={`font-display text-[clamp(1.9rem,4vw,3.6rem)] font-semibold leading-none tracking-[-0.03em] transition-all duration-300 lg:col-span-5 ${
                       isActive
                         ? "translate-x-2 text-white"
                         : "text-[#B8BEC9]/75 group-hover:translate-x-2 group-hover:text-white"
@@ -179,8 +179,8 @@ export function DivisionStage() {
 
                   <div className="lg:col-span-4">
                     <p
-                      className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
-                        isActive ? "text-[#E7C96D]" : "text-[#8E939E]"
+                      className={`font-serif text-[15px] italic ${
+                        isActive ? "text-[#E7C96D]" : "text-[#9A9FA8]"
                       }`}
                     >
                       {division.shortTagline}
@@ -208,8 +208,8 @@ export function DivisionStage() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#9A9FA8]">
-            <span className="text-[#E7C96D]">{active.name}:</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-light text-[#9A9FA8]">
+            <span className="font-serif italic text-[#E7C96D]">{active.name} focuses on:</span>
             {active.subservices.map((sub) => (
               <span key={sub.slug} className="text-[#E5E7EB]">
                 {sub.title}
@@ -218,8 +218,8 @@ export function DivisionStage() {
           </div>
           <Link
             href="/businesses"
-            data-cursor="COMPARE"
-            className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-white hover:text-[#E7C96D]"
+            data-cursor="Compare"
+            className="link-sweep text-[13.5px] font-medium text-white hover:text-[#E7C96D]"
           >
             <span>Compare all five divisions</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />

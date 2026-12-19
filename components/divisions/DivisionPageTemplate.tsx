@@ -1,5 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
+
+const DIVISION_PHOTOS: Record<Division["slug"], string> = {
+  "adx-ai": "/images/division-ai.jpg",
+  "adx-growth": "/images/division-growth.jpg",
+  "adx-digital": "/images/division-digital.jpg",
+  "adx-nexus": "/images/division-nexus.jpg",
+  "adx-studios": "/images/division-studios.jpg",
+};
 import { getDivisionBySlug, type Division } from "@/content/divisions";
 import { INDUSTRIES } from "@/content/industries";
 import { CAPABILITY_BLUEPRINTS } from "@/content/projects";
@@ -195,7 +204,17 @@ export function DivisionPageTemplate({ division }: { division: Division }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="space-y-5 lg:col-span-5">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-black/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]">
+                <Image
+                  src={DIVISION_PHOTOS[division.slug]}
+                  alt={`${division.name} architectural concept photography`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
               <DivisionHeroVisual slug={division.slug} />
             </div>
           </div>

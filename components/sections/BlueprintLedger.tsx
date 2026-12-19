@@ -8,12 +8,12 @@ export function BlueprintLedger() {
       <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
         <div className="flex flex-wrap items-end justify-between gap-8 pb-12">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-              (06) — Execution Ledger
+            <p className="font-serif text-lg italic text-[#E7C96D]">
+              Execution ledger
             </p>
-            <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.4rem)] font-light leading-[1.0] tracking-[-0.035em] text-white">
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
               Delivery{" "}
-              <span className="font-serif italic font-normal text-gold-gradient">
+              <span className="font-serif font-normal italic text-gold-gradient">
                 blueprints.
               </span>
             </h2>
@@ -26,8 +26,8 @@ export function BlueprintLedger() {
 
           <Link
             href="/projects"
-            data-cursor="ARCHIVE"
-            className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9] hover:text-[#E7C96D]"
+            data-cursor="Archive"
+            className="link-sweep text-[13.5px] font-medium text-[#F2EFE9] hover:text-[#E7C96D]"
           >
             <span>Open full archive</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -40,15 +40,15 @@ export function BlueprintLedger() {
             <Link
               key={bp.slug}
               href={`/projects/${bp.slug}`}
-              data-cursor="VIEW"
+              data-cursor="View"
               className="group grid gap-4 border-b border-white/15 py-7 transition-colors hover:bg-white/[0.025] sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-6"
             >
-              <span className="font-mono text-xs tracking-[0.2em] text-[#787E8A] transition-colors group-hover:text-[#E7C96D] lg:col-span-1">
+              <span className="text-xs font-medium tabular-nums text-[#787E8A] transition-colors group-hover:text-[#E7C96D] lg:col-span-1">
                 0{idx + 1}
               </span>
 
               <div className="lg:col-span-5">
-                <h3 className="font-display text-xl font-light tracking-[-0.02em] text-white transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl">
+                <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-white transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl">
                   {bp.title}
                 </h3>
               </div>
@@ -58,7 +58,7 @@ export function BlueprintLedger() {
               </p>
 
               <div className="flex items-center justify-between lg:col-span-3 lg:justify-end lg:gap-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#787E8A]">
+                <span className="text-xs font-light text-[#8E939E]">
                   Blueprint · Ready
                 </span>
                 <ArrowUpRight

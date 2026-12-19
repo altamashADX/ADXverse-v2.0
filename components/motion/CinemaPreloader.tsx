@@ -80,10 +80,10 @@ export function CinemaPreloader() {
   const scaleDrive = 0.65 + (progress / 100) * 1.15;
   const stageWord =
     progress < 32
-      ? "ENTERING THE ECOSYSTEM"
+      ? "Entering the ecosystem"
       : progress < 72
-        ? "VERSING INTO"
-        : "WELCOME TO";
+        ? "Versing into"
+        : "Welcome to";
 
   return (
     <div
@@ -134,9 +134,9 @@ export function CinemaPreloader() {
       </div>
 
       {/* Top Coordinates */}
-      <div className="relative z-10 flex w-full max-w-[1600px] items-center justify-between font-mono text-[10px] uppercase tracking-[0.26em] text-[#8E939E]">
-        <span>22.5726° N · 88.3639° E</span>
-        <span>05 DIVISIONS · ONE CORE</span>
+      <div className="relative z-10 flex w-full max-w-[1600px] items-center justify-between text-[12px] font-light tracking-[0.04em] text-[#9A9FA8]">
+        <span className="tabular-nums">22.5726° N · 88.3639° E</span>
+        <span>Five divisions · One core</span>
       </div>
 
       {/* Center Kinetic Typography */}
@@ -147,28 +147,28 @@ export function CinemaPreloader() {
           transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        <p className="font-mono text-[11px] uppercase tracking-[0.38em] text-[#E7C96D]">
+        <p className="font-serif text-lg italic tracking-[0.02em] text-[#E7C96D] sm:text-xl">
           {stageWord}
         </p>
 
         <div className="mt-4 flex items-center gap-4">
           <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
-          <p className="font-display text-[clamp(2.5rem,7vw,5.8rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+          <p className="font-display text-[clamp(2.6rem,7.2vw,6rem)] font-semibold leading-none tracking-[-0.03em] text-white">
             ADX<span className="font-serif italic font-normal text-[#E7C96D]">verse</span>
           </p>
           <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
         </div>
 
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-[#9A9FA8]">
+        <p className="mt-5 text-[13.5px] font-light tracking-[0.04em] text-[#B8BEC9]">
           Technology · Creativity · Engineering
         </p>
       </div>
 
       {/* Bottom Calibrated Rail */}
       <div className="relative z-10 w-full max-w-[1600px]">
-        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.22em]">
-          <span className="text-[#8E939E]">SYNCHRONISING PORTAL</span>
-          <span className="text-[#F2DA83]">{String(progress).padStart(3, "0")}%</span>
+        <div className="flex items-center justify-between text-[12px] font-light">
+          <span className="text-[#9A9FA8]">Preparing your experience</span>
+          <span className="tabular-nums text-[#F2DA83]">{String(progress).padStart(3, "0")}%</span>
         </div>
         <div className="mt-3 h-[1px] w-full overflow-hidden bg-white/15">
           <div

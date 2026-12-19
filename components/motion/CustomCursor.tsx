@@ -99,7 +99,7 @@ export function CustomCursor() {
           /* Sharp Chamfered Obsidian-Gold Action Tag */
           <div className="relative flex items-center gap-2 border border-[#D4AF37] bg-[#070708]/92 px-3.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
             <span className="h-1.5 w-1.5 rotate-45 bg-[#E7C96D]" />
-            <span className="font-mono text-[9.5px] font-bold tracking-[0.2em] text-[#F5F3EE]">
+            <span className="font-serif text-[13px] italic tracking-[0.04em] text-[#F5F3EE]">
               {label}
             </span>
           </div>

@@ -27,20 +27,20 @@ export function SystemComparison() {
       <div className="mx-auto max-w-[1600px] border-t border-white/10 px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
         <div className="flex flex-wrap items-end justify-between gap-8 pb-12">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-              (04) — The Commercial Advantage
+            <p className="font-serif text-lg italic text-[#E7C96D]">
+              The commercial advantage
             </p>
-            <h2 className="mt-5 font-display text-[clamp(2.3rem,4.8vw,4.3rem)] font-light leading-[0.98] tracking-[-0.035em] text-white">
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,4rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
               Why ambitious teams{" "}
-              <span className="font-serif italic font-normal text-gold-gradient">
+              <span className="font-serif font-normal italic text-gold-gradient">
                 stop juggling vendors.
               </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#9A9FA8]">
+          <div className="flex items-center gap-2 text-[13px] font-light text-[#9A9FA8]">
             <ArrowLeftRight className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden />
-            <span>Drag slider to compare models</span>
+            <span>Slide to compare models</span>
           </div>
         </div>
 
@@ -52,10 +52,10 @@ export function SystemComparison() {
               className="p-8 sm:p-11 transition-opacity duration-300"
               style={{ opacity: split > 20 ? 1 : 0.35 }}
             >
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#787E8A]">
-                Conventional Approach
+              <p className="font-serif text-sm italic text-[#9A9FA8]">
+                Conventional approach
               </p>
-              <h3 className="mt-3 font-display text-2xl font-light text-[#B8BEC9] sm:text-3xl">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-[#C5C5C5] sm:text-3xl">
                 Fragmented Vendors
               </h3>
               <ul className="mt-7 space-y-4 text-sm text-[#8E939E]">
@@ -75,10 +75,10 @@ export function SystemComparison() {
               className="border-t border-white/10 bg-gradient-to-br from-[#1B170D] via-[#121316] to-[#0B0B0D] p-8 sm:p-11 md:border-t-0 md:border-l transition-opacity duration-300"
               style={{ opacity: split < 80 ? 1 : 0.55 }}
             >
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#E7C96D]">
-                The Ecosystem Model
+              <p className="font-serif text-sm italic text-[#E7C96D]">
+                The ecosystem model
               </p>
-              <h3 className="mt-3 font-display text-2xl font-light text-white sm:text-3xl">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
                 One ADXverse System
               </h3>
               <ul className="mt-7 space-y-4 text-sm text-[#F2EFE9]">
@@ -100,7 +100,7 @@ export function SystemComparison() {
               Compare fragmented vendors with one ADXverse system
             </label>
             <div className="flex items-center gap-4">
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#787E8A] sm:inline">
+              <span className="hidden text-xs font-light text-[#9A9FA8] sm:inline">
                 Fragmented
               </span>
               <input
@@ -112,7 +112,7 @@ export function SystemComparison() {
                 onChange={(e) => setSplit(Number(e.target.value))}
                 className="h-[2px] flex-1 cursor-ew-resize appearance-none bg-white/20 accent-[#D4AF37]"
               />
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#E7C96D] sm:inline">
+              <span className="hidden text-xs font-medium text-[#E7C96D] sm:inline">
                 ADXverse
               </span>
             </div>

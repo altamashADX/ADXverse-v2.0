@@ -74,7 +74,7 @@ export function HeroSection() {
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#070708] pt-24 pb-7"
       aria-label="ADXverse Hero"
     >
-      {/* Monumental Full-Bleed Architectural World with Scroll Parallax */}
+      {/* Sharp High-Resolution Architectural Headquarters with Scroll Parallax */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           ref={bgRef}
@@ -91,7 +91,7 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Delicate Three.js floating golden dust motes */}
+        {/* Subtle golden floating light motes */}
         {enableParticles && (
           <div className="absolute inset-0">
             <WebGLErrorBoundary fallback={null}>
@@ -100,7 +100,6 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Cinematic dark gradient vignette preserving razor-sharp left legibility while letting the golden spire breathe */}
         <div
           className="absolute inset-0"
           style={{
@@ -117,47 +116,46 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Top Architectural Telemetry Strip */}
+      {/* Quiet Editorial Top Context Line — no robotic monospace */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#E7C96D]">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]" />
-          <span>Building Businesses · Creating Technology · Scaling Innovation</span>
-        </div>
-        <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[#C5C5C5]/85 md:inline">
-          KOLKATA, INDIA · SERVING GLOBAL CLIENTS
+        <p className="font-serif text-[15px] italic text-[#E7C96D]">
+          Building Businesses. Creating Technology. Scaling Innovation.
+        </p>
+        <span className="hidden text-[13px] font-light text-[#D4D8E0]/80 md:inline">
+          Kolkata, India · Serving global clients
         </span>
       </div>
 
-      {/* Center Direct Executive Headline — crystal clear for local & international buyers */}
+      {/* Center Direct Executive Headline */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1600px] flex-col justify-center px-6 py-10 sm:px-10 lg:px-14">
-        <h1 className="max-w-[16ch] font-display text-[clamp(2.55rem,5.7vw,5.4rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#F5F3EE] drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+        <h1 className="max-w-[15ch] font-display text-[clamp(2.65rem,5.8vw,5.4rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#F5F3EE] drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
           Technology, Branding
           <br />
           &amp; Engineering for{" "}
-          <span className="font-serif italic font-normal tracking-[-0.01em] text-gold-gradient">
+          <span className="font-serif font-normal italic tracking-[-0.01em] text-gold-gradient">
             Modern Businesses.
           </span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-[15px] leading-[1.72] text-[#E5E7EB] sm:text-[16.5px]">
+        <p className="mt-6 max-w-2xl text-[15.5px] font-light leading-[1.72] text-[#E5E7EB] sm:text-[17px]">
           AI automation, digital marketing, custom software, commercial signage
           and interior design — delivered by five specialised divisions under
           one accountable group.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-5">
+        <div className="mt-9 flex flex-wrap items-center gap-5">
           <Link
             href="/contact"
-            data-cursor="START"
+            data-cursor="Start"
             onClick={() =>
               trackEvent("cta_click", {
                 cta_location: "hero_primary",
                 source_page: "/",
               })
             }
-            className="group inline-flex items-center gap-3 bg-[#F5F3EE] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#070708] shadow-[0_16px_42px_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-[#D4AF37]"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5F3EE] px-7 py-3.5 text-[14px] font-semibold text-[#070708] shadow-[0_16px_42px_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-[#D4AF37]"
           >
-            <span>Discuss Your Project</span>
+            <span>Discuss your project</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden
@@ -166,44 +164,46 @@ export function HeroSection() {
 
           <a
             href="#configurator"
-            className="border border-white/35 bg-black/35 px-6 py-3.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-[#D4AF37] hover:text-[#F2DA83]"
+            className="rounded-full border border-white/30 bg-black/30 px-6 py-3.5 text-[14px] font-normal text-white backdrop-blur-md transition-colors hover:border-[#D4AF37] hover:text-[#F2DA83]"
           >
-            Find Your Service
+            Find your service
           </a>
 
           <button
             type="button"
             onClick={openAdxBot}
-            className="link-sweep font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#F2EFE9] hover:text-[#E7C96D]"
+            className="link-sweep text-[14px] font-normal text-[#F2EFE9] hover:text-[#E7C96D]"
           >
-            <MessageSquareText className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden />
-            <span>Ask ADX Bot</span>
+            <MessageSquareText className="h-4 w-4 text-[#D4AF37]" aria-hidden />
+            <span>Ask ADXverse</span>
           </button>
         </div>
       </div>
 
-      {/* Sleek Glassmorphic Architectural Command Strip */}
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pr-28 sm:px-10 sm:pr-32 lg:px-14 lg:pr-36">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5 backdrop-blur-[2px]">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      {/* Sleek Bottom Division Strip — Human Title Case */}
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pr-32 sm:px-10 sm:pr-36 lg:px-14 lg:pr-44">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
             {DIVISIONS.map((d) => (
               <Link
                 key={d.slug}
                 href={`/businesses/${d.slug}`}
-                data-cursor="ENTER"
-                className="group inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#DDE1E8] transition-colors hover:text-[#F2DA83]"
+                data-cursor="Enter"
+                className="group inline-flex items-baseline gap-2 text-[13.5px] font-normal text-[#E5E7EB] transition-colors hover:text-[#F2DA83]"
               >
-                <span className="text-[#D4AF37]/85">{d.index}</span>
-                <span>{d.name.replace("ADX ", "")}</span>
+                <span className="text-[11px] tabular-nums text-[#D4AF37]/85">
+                  {d.index}
+                </span>
+                <span>{d.name}</span>
               </Link>
             ))}
           </div>
 
           <a
             href="#showcase"
-            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E5E7EB] transition-colors hover:text-[#E7C96D]"
+            className="inline-flex items-center gap-2 text-[13px] font-light text-[#E5E7EB] transition-colors hover:text-[#E7C96D]"
           >
-            <span>Explore Work</span>
+            <span>Explore divisions</span>
             <ArrowDown className="h-3.5 w-3.5 animate-bounce" aria-hidden />
           </a>
         </div>

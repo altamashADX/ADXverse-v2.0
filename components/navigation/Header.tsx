@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { DIVISIONS } from "@/content/divisions";
 import { ADXVERSE } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics/events";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/businesses", label: "Businesses" },
   { href: "/industries", label: "Industries" },
   { href: "/projects", label: "Projects" },
   { href: "/insights", label: "Insights" },
@@ -19,7 +18,9 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [bizOpen, setBizOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,7 +42,16 @@ export function Header() {
     };
   }, [drawerOpen]);
 
+  function openMenu() {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    setBizOpen(true);
+  }
+  function scheduleClose() {
+    closeTimerRef.current = window.setTimeout(() => setBizOpen(false), 160);
+  }
+
   const isHome = pathname === "/";
+  const bizActive = pathname.startsWith("/businesses");
 
   return (
     <>
@@ -52,50 +62,134 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled || !isHome
-            ? "border-b border-white/10 bg-[#0D0D0D]/88 backdrop-blur-xl"
-            : "bg-gradient-to-b from-[#0D0D0D]/72 via-[#0D0D0D]/30 to-transparent"
+            ? "border-b border-white/10 bg-[#08080A]/90 backdrop-blur-xl"
+            : "bg-gradient-to-b from-[#08080A]/78 via-[#08080A]/32 to-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
+          {/* Refined Luxury Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-85"
+            className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
             aria-label="ADXverse Home"
           >
             <span
               aria-hidden
-              className="inline-flex h-7 w-7 items-center justify-center border border-[#D4AF37]/65 bg-[#D4AF37]/10"
+              className="inline-flex h-6 w-6 items-center justify-center border border-[#D4AF37]/75"
             >
-              <span className="h-2.5 w-2.5 rotate-45 border border-[#E7C96D]" />
+              <span className="h-2 w-2 rotate-45 bg-[#E7C96D]" />
             </span>
-            <span className="font-display text-[17px] font-medium tracking-[0.14em] sm:text-[18px]">
-              ADX<span className="font-light text-[#C5C5C5]">verse</span>
+            <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">
+              ADX
+              <span className="font-serif text-[21px] font-normal italic tracking-normal text-[#E7C96D]">
+                verse
+              </span>
             </span>
           </Link>
 
+          {/* Clean, Human Title-Case Editorial Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 lg:flex xl:gap-9"
+            className="hidden items-center gap-8 lg:flex xl:gap-10"
           >
-            {NAV_LINKS.map((link) => {
+            <Link
+              href="/about"
+              className={`link-sweep text-[14px] font-normal tracking-[0.01em] transition-colors ${
+                pathname.startsWith("/about")
+                  ? "text-[#E7C96D]"
+                  : "text-[#E5E7EB]/90 hover:text-white"
+              }`}
+            >
+              About
+            </Link>
+
+            {/* Interactive Businesses Mega-Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={openMenu}
+              onMouseLeave={scheduleClose}
+            >
+              <Link
+                href="/businesses"
+                aria-expanded={bizOpen}
+                className={`inline-flex items-center gap-1.5 text-[14px] font-normal tracking-[0.01em] transition-colors ${
+                  bizActive
+                    ? "text-[#E7C96D]"
+                    : "text-[#E5E7EB]/90 hover:text-white"
+                }`}
+              >
+                <span>Businesses</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    bizOpen ? "rotate-180 text-[#E7C96D]" : "opacity-65"
+                  }`}
+                  aria-hidden
+                />
+              </Link>
+
+              {bizOpen && (
+                <div
+                  onMouseEnter={openMenu}
+                  onMouseLeave={scheduleClose}
+                  className="absolute top-full left-1/2 mt-5 w-[520px] -translate-x-1/2 rounded-xl border border-white/12 bg-[#0B0B0D]/97 p-3 shadow-[0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
+                >
+                  <div className="mb-2 flex items-center justify-between border-b border-white/10 px-3 pb-2.5 pt-1">
+                    <span className="font-serif text-sm italic text-[#E7C96D]">
+                      Five connected divisions
+                    </span>
+                    <Link
+                      href="/businesses"
+                      onClick={() => setBizOpen(false)}
+                      className="text-xs text-[#C5C5C5] hover:text-white"
+                    >
+                      Overview →
+                    </Link>
+                  </div>
+                  <div className="grid gap-1">
+                    {DIVISIONS.map((d) => (
+                      <Link
+                        key={d.slug}
+                        href={`/businesses/${d.slug}`}
+                        onClick={() => setBizOpen(false)}
+                        className="group flex items-center justify-between rounded-lg px-3 py-2.5 transition-colors hover:bg-white/[0.05]"
+                      >
+                        <div className="flex items-baseline gap-3">
+                          <span className="text-[11px] font-medium tabular-nums text-[#D4AF37]">
+                            {d.index}
+                          </span>
+                          <div>
+                            <p className="text-[14px] font-medium text-white group-hover:text-[#F2DA83]">
+                              {d.name}
+                            </p>
+                            <p className="text-[12px] text-[#9A9FA8]">
+                              {d.shortTagline}
+                            </p>
+                          </div>
+                        </div>
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[#6C727D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E7C96D]"
+                          aria-hidden
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {NAV_LINKS.slice(1).map((link) => {
               const active = pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                  className={`link-sweep text-[14px] font-normal tracking-[0.01em] transition-colors ${
                     active
                       ? "text-[#E7C96D]"
-                      : "text-[#D4D8E0] hover:text-white"
+                      : "text-[#E5E7EB]/90 hover:text-white"
                   }`}
                 >
                   {link.label}
-                  {active && (
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 -bottom-1.5 h-[1px] bg-[#D4AF37]"
-                    />
-                  )}
                 </Link>
               );
             })}
@@ -110,9 +204,9 @@ export function Header() {
                   source_page: pathname,
                 })
               }
-              className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.04] px-5 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070708] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-[#D4AF37]/55 bg-[#D4AF37]/10 px-5 py-2 text-[13.5px] font-medium text-[#F5F3EE] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070708] sm:inline-flex"
             >
-              <span>Inquire</span>
+              <span>Let’s talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
 
@@ -139,11 +233,14 @@ export function Header() {
             if (e.target === e.currentTarget) setDrawerOpen(false);
           }}
         >
-          <div className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-white/12 bg-[#0D0D0D] p-7 sm:p-9">
+          <div className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-white/12 bg-[#09090B] p-7 sm:p-9">
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <span className="font-display text-base font-medium tracking-[0.14em] text-white">
-                  ADX<span className="font-light text-[#C5C5C5]">verse</span>
+                <span className="font-display text-lg font-semibold text-white">
+                  ADX
+                  <span className="font-serif text-xl font-normal italic text-[#E7C96D]">
+                    verse
+                  </span>
                 </span>
                 <button
                   type="button"
@@ -156,10 +253,17 @@ export function Header() {
               </div>
 
               <div className="mt-7 space-y-1">
-                <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#989EA8]">
-                  Group Navigation
+                <p className="mb-3 font-serif text-sm italic text-[#E7C96D]">
+                  Explore
                 </p>
-                {NAV_LINKS.map((link) => (
+                {[
+                  { href: "/about", label: "About" },
+                  { href: "/businesses", label: "Businesses" },
+                  { href: "/industries", label: "Industries" },
+                  { href: "/projects", label: "Projects" },
+                  { href: "/insights", label: "Insights" },
+                  { href: "/locations/kolkata", label: "Kolkata Presence" },
+                ].map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -171,26 +275,18 @@ export function Header() {
                   </Link>
                 ))}
                 <Link
-                  href="/locations/kolkata"
-                  onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-between rounded-lg px-2 py-2.5 text-lg font-light text-[#E4E7EC] transition-colors hover:bg-white/[0.04] hover:text-[#E7C96D]"
-                >
-                  <span>Kolkata Presence</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#6C727D]" aria-hidden />
-                </Link>
-                <Link
                   href="/contact"
                   onClick={() => setDrawerOpen(false)}
                   className="flex items-center justify-between rounded-lg px-2 py-2.5 text-lg font-light text-[#E7C96D] transition-colors hover:bg-[#D4AF37]/10"
                 >
-                  <span>Contact</span>
+                  <span>Let’s talk</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
 
               <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#989EA8]">
-                  Five Equal Divisions
+                <p className="mb-3 font-serif text-sm italic text-[#E7C96D]">
+                  Five divisions
                 </p>
                 <div className="space-y-1.5">
                   {DIVISIONS.map((division) => (
@@ -201,7 +297,7 @@ export function Header() {
                       className="flex items-baseline justify-between rounded-md px-2 py-2 text-sm text-[#C5C5C5] transition-colors hover:bg-white/[0.04] hover:text-white"
                     >
                       <span className="shrink-0">
-                        <span className="mr-2 font-display text-xs text-[#D4AF37]">
+                        <span className="mr-2 text-xs tabular-nums text-[#D4AF37]">
                           {division.index}
                         </span>
                         {division.name}

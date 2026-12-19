@@ -271,12 +271,12 @@ export function AdxBotWidget() {
           type="button"
           onClick={toggleOpen}
           aria-label="Open ADX Bot"
-          className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0D0D0D]/88 px-3.5 py-2.5 text-[11px] font-medium tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:border-[#E7C96D] hover:bg-[#171717]"
+          className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0B0B0D]/90 px-4 py-2.5 text-[13px] font-medium text-[#F5F3EE] shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:border-[#E7C96D] hover:bg-[#171717]"
         >
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#E7C96D]">
-            <Bot className="h-3.5 w-3.5" aria-hidden />
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#E7C96D]">
+            <Bot className="h-3 w-3" aria-hidden />
           </span>
-          <span className="font-display tracking-[0.12em]">ADX BOT</span>
+          <span className="tracking-[-0.01em]">Ask ADXverse</span>
         </button>
       )}
 

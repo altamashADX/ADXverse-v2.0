@@ -100,12 +100,12 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <ScrollReveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-              (05) — Operating Thesis
+            <p className="font-serif text-lg italic text-[#7D6110]">
+              Operating thesis
             </p>
-            <h2 className="mt-6 max-w-[18ch] font-display text-[clamp(2.3rem,5.4vw,5rem)] font-light leading-[0.98] tracking-[-0.04em] text-[#0A0A0C]">
+            <h2 className="mt-3 max-w-[18ch] font-display text-[clamp(2.2rem,4.9vw,4.6rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#0A0A0C]">
               Not an agency silo.{" "}
-              <span className="font-serif italic font-normal text-[#7D6110]">
+              <span className="font-serif font-normal italic text-[#7D6110]">
                 A living system
               </span>{" "}
               built to ship, endure and scale.
@@ -124,8 +124,8 @@ export default function HomePage() {
               </p>
               <Link
                 href="/about"
-                data-cursor="READ"
-                className="link-sweep mt-7 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0A0A0C] hover:text-[#7D6110]"
+                data-cursor="Read"
+                className="link-sweep mt-7 text-[14px] font-medium text-[#0A0A0C] hover:text-[#7D6110]"
               >
                 <span>Read the group thesis</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -136,9 +136,9 @@ export default function HomePage() {
               {OPERATING_STAGES.map((stage, i) => (
                 <ScrollReveal key={stage.index} delay={i * 0.05}>
                   <div className="border-t border-[#0A0A0C]/20 pt-5">
-                    <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.2em]">
-                      <span className="text-[#7D6110]">{stage.index}</span>
-                      <span className="text-[#666A73]">{stage.label}</span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium tabular-nums text-[#7D6110]">{stage.index}</span>
+                      <span className="font-serif text-sm italic text-[#666A73]">{stage.label}</span>
                     </div>
                     <h3 className="mt-4 font-display text-xl font-medium tracking-[-0.02em] text-[#0A0A0C]">
                       {stage.headline}
@@ -155,13 +155,13 @@ export default function HomePage() {
           {/* Monumental Typographic Industries Strip */}
           <div className="mt-24 border-t border-[#0A0A0C]/15 pt-14">
             <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-                Industries We Engineer For
+              <p className="font-serif text-lg italic text-[#7D6110]">
+                Industries we engineer for
               </p>
               <Link
                 href="/industries"
-                data-cursor="ALL"
-                className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] hover:text-[#7D6110]"
+                data-cursor="All"
+                className="link-sweep text-[14px] font-medium text-[#0A0A0C] hover:text-[#7D6110]"
               >
                 <span>All eight sectors</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -172,10 +172,10 @@ export default function HomePage() {
                 <Link
                   key={ind.slug}
                   href={`/industries/${ind.slug}`}
-                  data-cursor="SECTOR"
-                  className="group inline-flex items-baseline gap-2.5 font-display text-[clamp(1.6rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#0A0A0C]/35 transition-all duration-300 hover:text-[#0A0A0C]"
+                  data-cursor="Sector"
+                  className="group inline-flex items-baseline gap-2.5 font-display text-[clamp(1.6rem,3.6vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#0A0A0C]/35 transition-all duration-300 hover:text-[#0A0A0C]"
                 >
-                  <span className="font-mono text-[11px] text-[#7D6110] opacity-70 group-hover:opacity-100">
+                  <span className="text-xs font-normal tabular-nums text-[#7D6110] opacity-75 group-hover:opacity-100">
                     0{idx + 1}
                   </span>
                   <span className="group-hover:font-serif group-hover:italic">
@@ -201,12 +201,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1600px] border-t border-white/10 px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-                (07) — Standards
+              <p className="font-serif text-lg italic text-[#E7C96D]">
+                Our standards
               </p>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,4.6vw,4.2rem)] font-light leading-[1.0] tracking-[-0.035em] text-white">
+              <h2 className="mt-3 font-display text-[clamp(2.2rem,4.4vw,4rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
                 Eight rules.{" "}
-                <span className="font-serif italic font-normal text-gold-gradient">
+                <span className="font-serif font-normal italic text-gold-gradient">
                   Zero hype.
                 </span>
               </h2>
@@ -214,7 +214,7 @@ export default function HomePage() {
                 Every engagement—software, AI, growth, physical fabrication or
                 spatial design—follows identical commercial discipline.
               </p>
-              <p className="mt-8 border-l border-[#D4AF37]/50 pl-4 font-mono text-[10.5px] leading-[1.7] text-[#8E939E]">
+              <p className="mt-8 border-l border-[#D4AF37]/50 pl-4 text-xs leading-[1.7] text-[#9A9FA8]">
                 Exploratory concepts such as ADX Commerce, ADX Ventures and ADX
                 Agri remain future strategic options and are not currently
                 operating divisions.
@@ -225,8 +225,8 @@ export default function HomePage() {
               {ADXVERSE.philosophy.map((item, idx) => (
                 <ScrollReveal key={item.title} delay={idx * 0.03}>
                   <div className="grid gap-3 border-b border-white/15 py-7 sm:grid-cols-12 sm:items-baseline sm:py-8">
-                    <span className="font-mono text-xs tracking-[0.2em] text-[#D4AF37] sm:col-span-2">
-                      /0{idx + 1}
+                    <span className="text-xs font-medium tabular-nums text-[#D4AF37] sm:col-span-2">
+                      0{idx + 1}
                     </span>
                     <div className="sm:col-span-10">
                       <h3 className="font-display text-xl font-light tracking-[-0.02em] text-white sm:text-2xl">
@@ -249,20 +249,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-12">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-                (08) — Journal
+              <p className="font-serif text-lg italic text-[#7D6110]">
+                Journal &amp; guides
               </p>
-              <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-light leading-[1.0] tracking-[-0.035em]">
+              <h2 className="mt-3 font-display text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
                 Direct answers,{" "}
-                <span className="font-serif italic font-normal text-[#7D6110]">
+                <span className="font-serif font-normal italic text-[#7D6110]">
                   plainly written.
                 </span>
               </h2>
             </div>
             <Link
               href="/insights"
-              data-cursor="READ"
-              className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] hover:text-[#7D6110]"
+              data-cursor="Read"
+              className="link-sweep text-[14px] font-medium text-[#0A0A0C] hover:text-[#7D6110]"
             >
               <span>All insights</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -274,10 +274,10 @@ export default function HomePage() {
               <Link
                 key={article.slug}
                 href={`/insights/${article.slug}`}
-                data-cursor="READ"
+                data-cursor="Read"
                 className="group grid gap-4 border-b border-[#0A0A0C]/15 py-7 transition-colors hover:bg-black/[0.025] lg:grid-cols-12 lg:items-center"
               >
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#7D6110] lg:col-span-2">
+                <span className="font-serif text-sm italic text-[#7D6110] lg:col-span-2">
                   {article.divisionLabel}
                 </span>
                 <h3 className="font-display text-xl font-light tracking-[-0.02em] text-[#0A0A0C] transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl lg:col-span-6">
@@ -298,25 +298,25 @@ export default function HomePage() {
 
           <div className="mt-24 grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#7D6110]">
-                Entity Record
+              <p className="font-serif text-base italic text-[#7D6110]">
+                Entity record
               </p>
-              <dl className="mt-6 border-t border-[#0A0A0C]/15 text-sm">
+              <dl className="mt-5 border-t border-[#0A0A0C]/15 text-sm">
                 {[
                   { k: "Group", v: ADXVERSE.name },
                   { k: "Base", v: ADXVERSE.contact.address.full },
                   { k: "Direct", v: ADXVERSE.contact.phoneDisplay },
                   { k: "Email", v: ADXVERSE.contact.publicEmail },
-                  { k: "Reach", v: "Kolkata · Eastern India · Beyond" },
+                  { k: "Reach", v: "Kolkata · Eastern India · Global" },
                 ].map((row) => (
                   <div
                     key={row.k}
                     className="flex items-baseline justify-between gap-6 border-b border-[#0A0A0C]/15 py-3.5"
                   >
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#666A73]">
+                    <dt className="text-xs font-medium text-[#666A73]">
                       {row.k}
                     </dt>
-                    <dd className="text-right font-medium text-[#0A0A0C]">
+                    <dd className="text-right font-medium tabular-nums text-[#0A0A0C]">
                       {row.v}
                     </dd>
                   </div>
@@ -325,8 +325,8 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#7D6110]">
-                Frequently Asked
+              <p className="font-serif text-base italic text-[#7D6110]">
+                Frequently asked
               </p>
               <div className="mt-6 border-t border-[#0A0A0C]/15">
                 {HOMEPAGE_FAQS.map((faq) => (
@@ -363,13 +363,13 @@ export default function HomePage() {
           }}
         />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 sm:px-10 lg:px-14 lg:py-36">
-          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-            Ready When You Are
+          <p className="font-serif text-lg italic text-[#E7C96D]">
+            Ready when you are
           </p>
-          <Link href="/contact" data-cursor="TALK" className="group mt-6 inline-block">
-            <h2 className="font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-light leading-[0.95] tracking-[-0.045em] text-white transition-colors duration-300 group-hover:text-gold-gradient">
+          <Link href="/contact" data-cursor="Talk" className="group mt-5 inline-block">
+            <h2 className="font-display text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-white transition-colors duration-300 group-hover:text-gold-gradient">
               Build with{" "}
-              <span className="font-serif italic font-normal text-gold-gradient">
+              <span className="font-serif font-normal italic text-gold-gradient">
                 ADXverse.
               </span>
             </h2>
@@ -378,10 +378,10 @@ export default function HomePage() {
           <div className="mt-12 flex flex-wrap items-center gap-8 border-t border-white/15 pt-8">
             <Link
               href="/contact"
-              data-cursor="START"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#F5F3EE] px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#070708] transition-colors hover:bg-[#D4AF37]"
+              data-cursor="Start"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#F5F3EE] px-7 py-4 text-[14px] font-semibold text-[#070708] transition-colors hover:bg-[#D4AF37]"
             >
-              <span>Start a Conversation</span>
+              <span>Start a conversation</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
@@ -389,7 +389,7 @@ export default function HomePage() {
               href={ADXVERSE.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4D8E0] hover:text-[#E7C96D]"
+              className="link-sweep text-[14px] tabular-nums text-[#D4D8E0] hover:text-[#E7C96D]"
             >
               <span>WhatsApp · {ADXVERSE.contact.phoneDisplay}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -397,7 +397,7 @@ export default function HomePage() {
 
             <a
               href={ADXVERSE.contact.publicEmailHref}
-              className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4D8E0] hover:text-[#E7C96D]"
+              className="link-sweep text-[14px] text-[#D4D8E0] hover:text-[#E7C96D]"
             >
               <span>{ADXVERSE.contact.publicEmail}</span>
             </a>

@@ -20,20 +20,20 @@ export function VisualShowcaseReel() {
       <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6 pb-12">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-              (01) — Visual Direction
+            <p className="font-serif text-lg italic text-[#E7C96D]">
+              Visual Direction
             </p>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.8vw,4.3rem)] font-light leading-[0.98] tracking-[-0.04em] text-white">
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
               Craft across{" "}
-              <span className="font-serif italic font-normal text-gold-gradient">
+              <span className="font-serif font-normal italic text-gold-gradient">
                 digital &amp; physical
               </span>{" "}
               worlds.
             </h2>
           </div>
-          <p className="max-w-xs font-mono text-[10.5px] uppercase leading-[1.7] tracking-[0.12em] text-[#9A9FA8]">
-            Five curated division concept studies — verified client project
-            photography replaces slots upon approval.
+          <p className="max-w-xs text-[13.5px] font-light leading-[1.7] text-[#9A9FA8]">
+            Five curated division concept studies — verified client photography
+            replaces slots upon approval.
           </p>
         </div>
 
@@ -72,17 +72,17 @@ export function VisualShowcaseReel() {
                       "linear-gradient(180deg, rgba(7,7,8,0.08) 0%, rgba(7,7,8,0.28) 55%, rgba(7,7,8,0.88) 100%)",
                   }}
                 />
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/85">
+                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 text-[12px] font-medium tabular-nums text-white/85">
                   <span>{d.index}</span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/35 backdrop-blur-sm transition-colors group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#070708]">
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2DA83]">
+                  <p className="font-serif text-[14.5px] italic text-[#F2DA83]">
                     {d.shortTagline}
                   </p>
-                  <h3 className="mt-1.5 font-display text-2xl font-light tracking-[-0.02em] text-white sm:text-3xl">
+                  <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                     {d.name}
                   </h3>
                 </div>

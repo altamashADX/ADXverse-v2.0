@@ -129,12 +129,12 @@ export function SolutionConfigurator() {
     >
       <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-            (03) — Interactive Scope Finder
+          <p className="font-serif text-lg italic text-[#7D6110]">
+            Scope Finder
           </p>
-          <h2 className="mt-5 font-display text-[clamp(2.3rem,5vw,4.5rem)] font-light leading-[0.98] tracking-[-0.04em]">
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
             What are you{" "}
-            <span className="font-serif italic font-normal text-[#7D6110]">
+            <span className="font-serif font-normal italic text-[#7D6110]">
               building next?
             </span>
           </h2>
@@ -160,8 +160,8 @@ export function SolutionConfigurator() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedId(goal.id)}
-                data-cursor="SELECT"
-                className={`rounded-full px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-300 ${
+                data-cursor="Select"
+                className={`rounded-full px-5 py-2.5 text-[13.5px] font-medium whitespace-nowrap transition-all duration-300 ${
                   isActive
                     ? "bg-[#0A0A0C] text-[#F2EFE9] shadow-lg"
                     : "border border-[#0A0A0C]/18 bg-white/75 text-[#353942] hover:border-[#7D6110] hover:text-[#0A0A0C]"
@@ -195,27 +195,27 @@ export function SolutionConfigurator() {
                   "linear-gradient(180deg, rgba(7,7,8,0.12) 0%, rgba(7,7,8,0.72) 100%)",
               }}
             />
-            <div className="absolute inset-x-6 bottom-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5E7EB]">
-              <span className="text-[#F2DA83]">
+            <div className="absolute inset-x-6 bottom-5 flex items-center justify-between text-xs text-[#E5E7EB]">
+              <span className="font-serif text-sm italic text-[#F2DA83]">
                 Recommended · {active.divisionName}
               </span>
-              <span className="opacity-80">Concept Direction</span>
+              <span className="opacity-80">Concept direction</span>
             </div>
           </div>
 
           {/* Actionable Commercial Brief */}
           <div className="flex flex-col justify-between p-8 sm:p-11 lg:col-span-6">
             <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.18em]">
-                <span className="rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/12 px-3 py-1 text-[#F2DA83]">
+              <div className="flex flex-wrap items-center gap-3 text-[13px]">
+                <span className="rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/12 px-3.5 py-1 font-medium text-[#F2DA83]">
                   Lead: {active.divisionName}
                 </span>
-                <span className="text-[#8E939E]">
+                <span className="text-[#9A9FA8]">
                   Pairs with {active.pairedWith}
                 </span>
               </div>
 
-              <h3 className="mt-6 font-display text-2xl font-light leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl">
+              <h3 className="mt-6 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[2rem]">
                 {active.headline}
               </h3>
 
@@ -239,8 +239,8 @@ export function SolutionConfigurator() {
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link
                 href={`/contact?division=${active.divisionSlug}`}
-                data-cursor="BRIEF"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5F3EE] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#070708] transition-colors hover:bg-[#D4AF37]"
+                data-cursor="Start"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5F3EE] px-6 py-3.5 text-[13.5px] font-semibold text-[#070708] transition-colors hover:bg-[#D4AF37]"
               >
                 <span>{active.ctaLabel}</span>
                 <ArrowUpRight
@@ -251,7 +251,7 @@ export function SolutionConfigurator() {
 
               <Link
                 href={`/businesses/${active.divisionSlug}`}
-                className="link-sweep font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D8E0] hover:text-[#F2DA83]"
+                className="link-sweep text-[13.5px] font-normal text-[#D4D8E0] hover:text-[#F2DA83]"
               >
                 <span>Explore {active.divisionName}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
