@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DIVISIONS } from "@/content/divisions";
@@ -12,21 +13,23 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-white"
+              className="inline-flex items-center gap-3 transition-opacity hover:opacity-85"
               aria-label="ADXverse Home"
             >
-              <span
-                aria-hidden
-                className="inline-flex h-6 w-6 items-center justify-center border border-[#D4AF37]/75"
-              >
-                <span className="h-2 w-2 rotate-45 bg-[#E7C96D]" />
-              </span>
-              <span className="font-display text-xl font-semibold tracking-[-0.02em]">
-                ADX
-                <span className="font-serif text-[22px] font-normal italic text-[#E7C96D]">
-                  verse
-                </span>
-              </span>
+              <Image
+                src="/brand/adx-mark-gold.png"
+                alt="ADX emblem"
+                width={30}
+                height={28}
+                className="h-[26px] w-auto"
+              />
+              <Image
+                src="/brand/adxverse-wordmark-ivory.png"
+                alt="ADXverse"
+                width={150}
+                height={13}
+                className="h-[12.5px] w-auto"
+              />
             </Link>
             <p className="mt-4 font-serif text-lg italic text-[#E7C96D]">
               {ADXVERSE.tagline}
@@ -162,17 +165,18 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Edge-to-Edge Editorial Watermark */}
+        {/* Monumental Edge-to-Edge Official ADXVERSE Wordmark Watermark */}
         <div
           aria-hidden="true"
-          className="mt-16 select-none overflow-hidden border-t border-white/10 pt-6 text-center"
+          className="mt-16 select-none overflow-hidden border-t border-white/10 pt-10 pb-2"
         >
-          <p className="font-display text-[clamp(4.2rem,15vw,14rem)] font-semibold leading-[0.82] tracking-[-0.04em] text-white/[0.04]">
-            ADX
-            <span className="font-serif font-normal italic text-[#D4AF37]/[0.09]">
-              verse
-            </span>
-          </p>
+          <Image
+            src="/brand/adxverse-wordmark-gold.png"
+            alt=""
+            width={1024}
+            height={86}
+            className="mx-auto h-auto w-full max-w-[1440px] opacity-[0.14]"
+          />
         </div>
 
         <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#787E8A] sm:flex-row sm:items-center sm:justify-between sm:pr-44">

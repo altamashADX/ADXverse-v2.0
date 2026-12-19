@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -273,9 +274,13 @@ export function AdxBotWidget() {
           aria-label="Open ADX Bot"
           className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0B0B0D]/90 px-4 py-2.5 text-[13px] font-medium text-[#F5F3EE] shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:border-[#E7C96D] hover:bg-[#171717]"
         >
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#E7C96D]">
-            <Bot className="h-3 w-3" aria-hidden />
-          </span>
+          <Image
+            src="/brand/adx-mark-gold.png"
+            alt=""
+            width={18}
+            height={17}
+            className="h-[15px] w-auto"
+          />
           <span className="tracking-[-0.01em]">Ask ADXverse</span>
         </button>
       )}

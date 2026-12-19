@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { INDUSTRIES } from "@/content/industries";
@@ -15,9 +16,19 @@ export const metadata = buildMetadata({
 export default function IndustriesPage() {
   return (
     <div className="pt-20">
-      <section className="relative bg-[#0D0D0D] text-white">
-        <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-22">
+      <section className="relative overflow-hidden bg-[#0D0D0D] text-white">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/division-nexus.jpg"
+            alt="Contemporary commercial architecture representing industries served"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-34"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/86 to-[#070708]/52" />
+        </div>
+        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },

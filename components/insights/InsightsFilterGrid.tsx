@@ -1,10 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import type { InsightArticle } from "@/content/insights";
 import { DIVISIONS } from "@/content/divisions";
+
+const INSIGHT_THUMBNAILS: Record<string, string> = {
+  "adx-ai": "/images/blueprint-ai-assistant.jpg",
+  "adx-growth": "/images/blueprint-seo-foundation.jpg",
+  "adx-digital": "/images/blueprint-ssr-platform.jpg",
+  "adx-nexus": "/images/blueprint-signage-exec.jpg",
+  "adx-studios": "/images/blueprint-spatial-design.jpg",
+  group: "/images/hero-architecture.jpg",
+};
 
 export function InsightsFilterGrid({ articles }: { articles: InsightArticle[] }) {
   const [divisionFilter, setDivisionFilter] = useState<string>("all");
@@ -91,24 +101,36 @@ export function InsightsFilterGrid({ articles }: { articles: InsightArticle[] })
             <Link
               key={article.slug}
               href={`/insights/${article.slug}`}
-              className="surface-light group flex flex-col justify-between rounded-xl p-7"
+              className="surface-light group flex flex-col justify-between overflow-hidden rounded-xl"
             >
               <div>
-                <div className="flex items-center justify-between font-display text-[10.5px] uppercase tracking-[0.18em]">
-                  <span className="text-[#8A6B13]">{article.divisionLabel}</span>
-                  <span className="text-[#666C77]">{article.readTime}</span>
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0D0D0D]">
+                  <Image
+                    src={INSIGHT_THUMBNAILS[article.division] ?? "/images/blueprint-ai-assistant.jpg"}
+                    alt={`${article.divisionLabel} editorial study`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-4 font-serif text-sm italic text-[#F2DA83]">
+                    {article.divisionLabel}
+                  </span>
                 </div>
-                <p className="mt-2 text-[11px] font-medium text-[#666C77]">
-                  {article.category}
-                </p>
-                <h2 className="mt-3 text-xl font-medium text-[#141518] group-hover:text-[#8A6B13]">
-                  {article.title}
-                </h2>
-                <p className="mt-3 text-sm leading-[1.68] text-[#4B5059]">
-                  {article.directAnswer}
-                </p>
+                <div className="p-6 sm:p-7">
+                  <div className="flex items-center justify-between text-xs text-[#666A73]">
+                    <span className="font-medium text-[#7D6110]">{article.category}</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <h2 className="mt-3 text-xl font-medium text-[#141518] group-hover:text-[#8A6B13]">
+                    {article.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-[1.68] text-[#4B5059]">
+                    {article.directAnswer}
+                  </p>
+                </div>
               </div>
-              <div className="mt-6 flex items-center justify-between border-t border-[#141518]/8 pt-4 text-xs">
+              <div className="mx-6 mb-6 flex items-center justify-between border-t border-[#141518]/8 pt-4 text-xs sm:mx-7 sm:mb-7">
                 <span className="text-[#666C77]">Reviewed {article.dateReviewed}</span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[#141518] group-hover:text-[#8A6B13]">
                   <span>Read</span>

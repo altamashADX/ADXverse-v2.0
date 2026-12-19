@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
@@ -67,24 +68,28 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
-          {/* Refined Luxury Wordmark */}
+          {/* Official ADX Logo Mark & ADXVERSE Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
+            className="flex items-center gap-3 transition-opacity hover:opacity-85"
             aria-label="ADXverse Home"
           >
-            <span
-              aria-hidden
-              className="inline-flex h-6 w-6 items-center justify-center border border-[#D4AF37]/75"
-            >
-              <span className="h-2 w-2 rotate-45 bg-[#E7C96D]" />
-            </span>
-            <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">
-              ADX
-              <span className="font-serif text-[21px] font-normal italic tracking-normal text-[#E7C96D]">
-                verse
-              </span>
-            </span>
+            <Image
+              src="/brand/adx-mark-gold.png"
+              alt="ADX emblem"
+              width={28}
+              height={26}
+              priority
+              className="h-[24px] w-auto shrink-0"
+            />
+            <Image
+              src="/brand/adxverse-wordmark-ivory.png"
+              alt="ADXverse"
+              width={142}
+              height={12}
+              priority
+              className="h-[11.5px] w-auto shrink-0 sm:h-[12.5px]"
+            />
           </Link>
 
           {/* Clean, Human Title-Case Editorial Navigation */}
@@ -236,12 +241,22 @@ export function Header() {
           <div className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l border-white/12 bg-[#09090B] p-7 sm:p-9">
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <span className="font-display text-lg font-semibold text-white">
-                  ADX
-                  <span className="font-serif text-xl font-normal italic text-[#E7C96D]">
-                    verse
-                  </span>
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <Image
+                    src="/brand/adx-mark-gold.png"
+                    alt="ADX emblem"
+                    width={24}
+                    height={22}
+                    className="h-[20px] w-auto"
+                  />
+                  <Image
+                    src="/brand/adxverse-wordmark-ivory.png"
+                    alt="ADXverse"
+                    width={120}
+                    height={10}
+                    className="h-[10px] w-auto"
+                  />
+                </div>
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}

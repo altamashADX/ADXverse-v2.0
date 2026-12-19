@@ -15,6 +15,7 @@ export interface CapabilityBlueprint {
   scopeOutline: string[];
   deliverables: string[];
   mediaSlots: { label: string; spec: string }[];
+  image: string;
   evidenceStatus: "Blueprint — verified client case studies pending approval";
 }
 
@@ -29,6 +30,7 @@ export const CAPABILITY_BLUEPRINTS: CapabilityBlueprint[] = [
   {
     id: "ai-assistant-and-lead-triage",
     slug: "grounded-knowledge-assistant-lead-triage",
+    image: "/images/blueprint-ai-assistant.jpg",
     division: "adx-ai",
     divisionLabel: "ADX AI",
     industryLabel: "Startups & MSMEs",
@@ -78,6 +80,7 @@ export const CAPABILITY_BLUEPRINTS: CapabilityBlueprint[] = [
   {
     id: "multi-division-search-architecture",
     slug: "entity-aligned-seo-aeo-geo-foundation",
+    image: "/images/blueprint-seo-foundation.jpg",
     division: "adx-growth",
     divisionLabel: "ADX Growth",
     industryLabel: "Corporate & Commercial",
@@ -127,6 +130,7 @@ export const CAPABILITY_BLUEPRINTS: CapabilityBlueprint[] = [
   {
     id: "ssr-flagship-and-api-layer",
     slug: "server-rendered-corporate-platform-api-layer",
+    image: "/images/blueprint-ssr-platform.jpg",
     division: "adx-digital",
     divisionLabel: "ADX Digital",
     industryLabel: "Manufacturing & Industrial",
@@ -176,6 +180,7 @@ export const CAPABILITY_BLUEPRINTS: CapabilityBlueprint[] = [
   {
     id: "corporate-signage-and-fabrication",
     slug: "corporate-signage-physical-brand-execution",
+    image: "/images/blueprint-signage-exec.jpg",
     division: "adx-nexus",
     divisionLabel: "ADX Nexus",
     industryLabel: "Retail & Commercial Showrooms",
@@ -225,6 +230,7 @@ export const CAPABILITY_BLUEPRINTS: CapabilityBlueprint[] = [
   {
     id: "commercial-spatial-design",
     slug: "commercial-interior-spatial-planning",
+    image: "/images/blueprint-spatial-design.jpg",
     division: "adx-studios",
     divisionLabel: "ADX Studios",
     industryLabel: "Hospitality & Food Businesses",

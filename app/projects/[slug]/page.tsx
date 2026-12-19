@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, ImageIcon } from "lucide-react";
@@ -35,9 +36,19 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="pt-20">
-      <section className="relative bg-[#0D0D0D] text-white">
-        <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" />
-        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-22">
+      <section className="relative overflow-hidden bg-[#0D0D0D] text-white">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src={bp.image}
+            alt={`${bp.title} concept direction`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/88 to-[#070708]/55" />
+        </div>
+        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
@@ -75,6 +86,24 @@ export default async function ProjectDetailPage({
 
       <section className="bg-white text-[#141518]">
         <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
+          {/* High-Impact Blueprint Concept Visual Plate */}
+          <div className="relative mb-12 aspect-[21/9] overflow-hidden rounded-2xl border border-[#141518]/10 bg-[#0D0D0D] shadow-[0_28px_70px_-32px_rgba(10,10,12,0.35)]">
+            <Image
+              src={bp.image}
+              alt={`${bp.title} architectural concept study`}
+              fill
+              sizes="(max-width: 1440px) 100vw, 1344px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <div className="absolute inset-x-6 bottom-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90">
+              <span className="font-serif text-base italic text-[#F2DA83]">
+                {bp.divisionLabel} · Concept visual study
+              </span>
+              <span>Client photography published strictly with formal permission</span>
+            </div>
+          </div>
+
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="rounded-xl border border-[#141518]/10 bg-[#F4F3EF] p-7 sm:p-8">
               <p className="font-display text-xs uppercase tracking-[0.2em] text-[#8A6B13]">

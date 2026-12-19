@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CAPABILITY_BLUEPRINTS } from "@/content/projects";
@@ -57,8 +58,17 @@ export function BlueprintLedger() {
                 {bp.divisionLabel} · {bp.industryLabel}
               </p>
 
-              <div className="flex items-center justify-between lg:col-span-3 lg:justify-end lg:gap-6">
-                <span className="text-xs font-light text-[#8E939E]">
+              <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
+                <div className="relative hidden aspect-[16/10] w-28 overflow-hidden rounded-md border border-white/12 sm:block">
+                  <Image
+                    src={bp.image}
+                    alt={`${bp.title} thumbnail`}
+                    fill
+                    sizes="112px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <span className="text-xs font-light text-[#8E939E] lg:hidden">
                   Blueprint · Ready
                 </span>
                 <ArrowUpRight

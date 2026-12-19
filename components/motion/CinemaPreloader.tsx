@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 const FRAMES = [0, 1, 2, 3, 4, 5];
 
@@ -147,15 +148,29 @@ export function CinemaPreloader() {
           transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
+        <Image
+          src="/brand/adx-mark-gold.png"
+          alt="ADX emblem"
+          width={68}
+          height={64}
+          priority
+          className="mb-5 h-14 w-auto drop-shadow-[0_0_24px_rgba(212,175,55,0.4)] sm:h-16"
+        />
+
         <p className="font-serif text-lg italic tracking-[0.02em] text-[#E7C96D] sm:text-xl">
           {stageWord}
         </p>
 
-        <div className="mt-4 flex items-center gap-4">
+        <div className="mt-5 flex items-center gap-5">
           <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
-          <p className="font-display text-[clamp(2.6rem,7.2vw,6rem)] font-semibold leading-none tracking-[-0.03em] text-white">
-            ADX<span className="font-serif italic font-normal text-[#E7C96D]">verse</span>
-          </p>
+          <Image
+            src="/brand/adxverse-wordmark-ivory.png"
+            alt="ADXverse"
+            width={340}
+            height={29}
+            priority
+            className="h-[22px] w-auto sm:h-[28px] lg:h-[32px]"
+          />
           <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
         </div>
 

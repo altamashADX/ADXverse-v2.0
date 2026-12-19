@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -27,29 +28,46 @@ export default function KolkataLocationPage() {
           ]}
         />
 
-        <div className="mt-10 grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="font-display text-xs uppercase tracking-[0.24em] text-[#E7C96D]">
-              Kolkata &amp; Eastern India Hub
+        <div className="mt-10 grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="font-serif text-lg italic text-[#E7C96D]">
+              Kolkata &amp; Eastern India hub
             </p>
-            <h1 className="text-hero-gradient mt-4 text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+            <h1 className="text-hero-gradient mt-3 text-4xl font-semibold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
               ADXverse in Kolkata, West Bengal
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-[1.72] text-[#C8CCD4]">
               Our initial geographic base serves businesses, corporate teams,
               institutions and MSMEs across Kolkata and Eastern India—with
-              digital and advisory capability extending across India. Confirm
-              exact site-delivery and installation coverage for each enquiry.
+              digital and advisory capability extending across India and
+              international markets. Confirm exact site-delivery and
+              installation coverage for each enquiry.
             </p>
+            <div className="mt-7">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3.5 text-sm font-semibold text-[#08090B] hover:bg-[#D4AF37]"
+              >
+                <span>Discuss a Kolkata project</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
           </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-[4px] bg-[#F5F6F8] px-6 py-3.5 text-sm font-semibold text-[#08090B] hover:bg-white"
-            >
-              <span>Discuss a Kolkata Project</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10">
+              <Image
+                src="/images/blueprint-spatial-design.jpg"
+                alt="ADXverse Kolkata boardroom & studio visual direction"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+              <p className="absolute bottom-4 left-5 font-serif text-sm italic text-[#F2DA83]">
+                170/1 AJC Bose Road · Kolkata 700014
+              </p>
+            </div>
           </div>
         </div>
 
