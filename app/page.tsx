@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { VisualShowcaseReel } from "@/components/sections/VisualShowcaseReel";
 import { DivisionStage } from "@/components/sections/DivisionStage";
+import { SolutionConfigurator } from "@/components/sections/SolutionConfigurator";
+import { SystemComparison } from "@/components/sections/SystemComparison";
 import { BlueprintLedger } from "@/components/sections/BlueprintLedger";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { INDUSTRIES } from "@/content/industries";
@@ -20,11 +23,11 @@ export const metadata = buildMetadata({
 const MARQUEE_WORDS = [
   "AI Systems",
   "Brand Growth",
-  "Digital Infrastructure",
+  "Digital Flagships",
   "Architectural Signage",
   "Spatial Design",
   "ADX OS Initiative",
-  "Kolkata → India",
+  "Kolkata → Global",
 ];
 
 const OPERATING_STAGES = [
@@ -57,10 +60,10 @@ const OPERATING_STAGES = [
 export default function HomePage() {
   return (
     <div>
-      {/* 01 · FULL-BLEED CUSTOM GLSL 3D MONOLITH HERO */}
+      {/* 00 · FULL-BLEED ARCHITECTURAL HERO + FLOATING GOLD EMBERS */}
       <HeroSection />
 
-      {/* KINETIC ARCHITECTURAL MARQUEE DIVIDER */}
+      {/* KINETIC GOLD-STAR MARQUEE */}
       <div
         className="editorial-marquee overflow-hidden border-y border-white/10 bg-[#0A0A0C] py-5"
         aria-hidden="true"
@@ -78,17 +81,29 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 02 · WARM BONE ALABASTER — MONUMENTAL EDITORIAL MANIFESTO */}
+      {/* 01 · ASYMMETRIC BENTO ARCHITECTURAL VISUAL REEL */}
+      <VisualShowcaseReel />
+
+      {/* 02 · INTERACTIVE CURSOR-TRACKING HOVER-PLATE DIVISION STAGE */}
+      <DivisionStage />
+
+      {/* 03 · INTERACTIVE "WHAT ARE YOU BUILDING?" CUSTOMER CONFIGURATOR */}
+      <SolutionConfigurator />
+
+      {/* 04 · INTERACTIVE FRAGMENTED VS CONNECTED DRAG COMPARISON */}
+      <SystemComparison />
+
+      {/* 05 · ARCHITECTURAL WHITE — MANIFESTO & 4-STAGE MODEL */}
       <section
         id="manifesto"
-        className="arch-grid-light relative scroll-mt-20 bg-[#F2EFE9] text-[#0A0A0C]"
+        className="arch-grid-light relative scroll-mt-20 bg-white text-[#0A0A0C]"
       >
-        <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-36">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <ScrollReveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-              (01) — Manifesto
+              (05) — Operating Thesis
             </p>
-            <h2 className="mt-7 max-w-[18ch] font-display text-[clamp(2.4rem,5.8vw,5.4rem)] font-light leading-[0.98] tracking-[-0.04em] text-[#0A0A0C]">
+            <h2 className="mt-6 max-w-[18ch] font-display text-[clamp(2.3rem,5.4vw,5rem)] font-light leading-[0.98] tracking-[-0.04em] text-[#0A0A0C]">
               Not an agency silo.{" "}
               <span className="font-serif italic font-normal text-[#7D6110]">
                 A living system
@@ -97,15 +112,15 @@ export default function HomePage() {
             </h2>
           </ScrollReveal>
 
-          <div className="editorial-rule-light my-14" />
+          <div className="editorial-rule-light my-12" />
 
           <div className="grid gap-12 lg:grid-cols-12">
             <ScrollReveal className="lg:col-span-5">
-              <p className="text-[16px] leading-[1.78] text-[#353942] sm:text-[17.5px]">
-                ADXverse unites technology, creativity and engineering under one
-                disciplined operating model. Starting with Indian MSMEs across
-                Kolkata and Eastern India, we solve real commercial bottlenecks
-                without inflated promises or fragmented vendor handoffs.
+              <p className="text-[16px] leading-[1.78] text-[#353942] sm:text-[17px]">
+                Starting with Indian MSMEs in Kolkata and Eastern India,
+                ADXverse solves commercial friction today while systematically
+                building repeatable solutions, software products and long-term
+                industry infrastructure.
               </p>
               <Link
                 href="/about"
@@ -117,10 +132,9 @@ export default function HomePage() {
               </Link>
             </ScrollReveal>
 
-            {/* Pure Hairline Progression Strip — NO boxed cards */}
             <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-7">
               {OPERATING_STAGES.map((stage, i) => (
-                <ScrollReveal key={stage.index} delay={i * 0.06}>
+                <ScrollReveal key={stage.index} delay={i * 0.05}>
                   <div className="border-t border-[#0A0A0C]/20 pt-5">
                     <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.2em]">
                       <span className="text-[#7D6110]">{stage.index}</span>
@@ -137,93 +151,68 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 03 · VOID BLACK — FULL-BLEED MORPHING 3D DIVISION STAGE */}
-      <DivisionStage />
-
-      {/* 04 · ARCHITECTURAL WHITE — MONUMENTAL TYPOGRAPHIC INDUSTRIES INDEX */}
-      <section className="bg-white text-[#0A0A0C]">
-        <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
-          <div className="flex flex-wrap items-end justify-between gap-6 pb-12">
-            <div>
+          {/* Monumental Typographic Industries Strip */}
+          <div className="mt-24 border-t border-[#0A0A0C]/15 pt-14">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-                (03) — Sectors
+                Industries We Engineer For
               </p>
-              <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-light leading-[1.0] tracking-[-0.035em]">
-                Industries we{" "}
-                <span className="font-serif italic font-normal text-[#7D6110]">
-                  engineer for.
-                </span>
-              </h2>
-            </div>
-            <Link
-              href="/industries"
-              data-cursor="ALL"
-              className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] hover:text-[#7D6110]"
-            >
-              <span>Explore sector briefs</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
-          </div>
-
-          {/* Giant interactive editorial typography index */}
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-4 border-y border-[#0A0A0C]/15 py-12 sm:gap-x-8 sm:py-16">
-            {INDUSTRIES.map((ind, idx) => (
               <Link
-                key={ind.slug}
-                href={`/industries/${ind.slug}`}
-                data-cursor="SECTOR"
-                className="group inline-flex items-baseline gap-2.5 font-display text-[clamp(1.7rem,3.9vw,3.6rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#0A0A0C]/35 transition-all duration-300 hover:text-[#0A0A0C]"
+                href="/industries"
+                data-cursor="ALL"
+                className="link-sweep font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] hover:text-[#7D6110]"
               >
-                <span className="font-mono text-[11px] text-[#7D6110] opacity-70 group-hover:opacity-100">
-                  0{idx + 1}
-                </span>
-                <span className="group-hover:font-serif group-hover:italic">
-                  {ind.shortName}
-                </span>
-                {idx < INDUSTRIES.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="ml-2 text-[#0A0A0C]/15 sm:ml-4"
-                  >
-                    /
-                  </span>
-                )}
+                <span>All eight sectors</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
-            ))}
+            </div>
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-4 sm:gap-x-8">
+              {INDUSTRIES.map((ind, idx) => (
+                <Link
+                  key={ind.slug}
+                  href={`/industries/${ind.slug}`}
+                  data-cursor="SECTOR"
+                  className="group inline-flex items-baseline gap-2.5 font-display text-[clamp(1.6rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#0A0A0C]/35 transition-all duration-300 hover:text-[#0A0A0C]"
+                >
+                  <span className="font-mono text-[11px] text-[#7D6110] opacity-70 group-hover:opacity-100">
+                    0{idx + 1}
+                  </span>
+                  <span className="group-hover:font-serif group-hover:italic">
+                    {ind.shortName}
+                  </span>
+                  {idx < INDUSTRIES.length - 1 && (
+                    <span aria-hidden="true" className="ml-2 text-[#0A0A0C]/15 sm:ml-4">
+                      /
+                    </span>
+                  )}
+                </Link>
+              ))}
+            </div>
           </div>
-
-          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-[#464A52]">
-            Select any sector to inspect how AI automation, digital platforms,
-            growth strategy, fabrication and spatial design combine around real
-            buyer constraints.
-          </p>
         </div>
       </section>
 
-      {/* 05 · OBSIDIAN — SWISS EXECUTION / BLUEPRINT LEDGER */}
+      {/* 06 · OBSIDIAN — SWISS EXECUTION / BLUEPRINT LEDGER */}
       <BlueprintLedger />
 
-      {/* 06 · STICKY SPLIT-SCROLL — EIGHT OPERATING STANDARDS */}
+      {/* 07 · STICKY SPLIT-SCROLL — EIGHT OPERATING STANDARDS */}
       <section className="bg-[#070708] text-[#F2EFE9]">
         <div className="mx-auto max-w-[1600px] border-t border-white/10 px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-                (05) — Discipline
+                (07) — Standards
               </p>
               <h2 className="mt-5 font-display text-[clamp(2.4rem,4.6vw,4.2rem)] font-light leading-[1.0] tracking-[-0.035em] text-white">
-                Eight standards.{" "}
+                Eight rules.{" "}
                 <span className="font-serif italic font-normal text-gold-gradient">
                   Zero hype.
                 </span>
               </h2>
               <p className="mt-6 max-w-md text-sm leading-[1.75] text-[#9A9FA8]">
-                Every engagement—whether software, automation, growth, physical
-                fabrication or spatial architecture—is governed by the same
-                accountability rules.
+                Every engagement—software, AI, growth, physical fabrication or
+                spatial design—follows identical commercial discipline.
               </p>
               <p className="mt-8 border-l border-[#D4AF37]/50 pl-4 font-mono text-[10.5px] leading-[1.7] text-[#8E939E]">
                 Exploratory concepts such as ADX Commerce, ADX Ventures and ADX
@@ -255,13 +244,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 07 · WARM BONE ALABASTER — EDITORIAL INSIGHTS & ACCESSIBLE FAQ */}
+      {/* 08 · BONE ALABASTER — EDITORIAL JOURNAL, ENTITY & FAQs */}
       <section className="bg-[#F2EFE9] text-[#0A0A0C]">
         <div className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14 lg:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-12">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#7D6110]">
-                (06) — Journal
+                (08) — Journal
               </p>
               <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-light leading-[1.0] tracking-[-0.035em]">
                 Direct answers,{" "}
@@ -291,7 +280,7 @@ export default function HomePage() {
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#7D6110] lg:col-span-2">
                   {article.divisionLabel}
                 </span>
-                <h3 className="font-display text-xl font-light tracking-[-0.02em] text-[#0A0A0C] transition-transform duration-300 group-hover:translate-x-1.5 lg:col-span-6 sm:text-2xl">
+                <h3 className="font-display text-xl font-light tracking-[-0.02em] text-[#0A0A0C] transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl lg:col-span-6">
                   {article.title}
                 </h3>
                 <p className="text-xs text-[#666A73] lg:col-span-2">
@@ -307,7 +296,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* FAQ + Verified Entity Snapshot */}
           <div className="mt-24 grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#7D6110]">
@@ -364,25 +352,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 08 · MONUMENTAL CONVERSION INVITATION */}
+      {/* MONUMENTAL CLOSING CONVERSION SHOWCASE */}
       <section className="relative overflow-hidden bg-[#070708] text-[#F2EFE9]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(50% 60% at 50% 100%, rgba(212,175,55,0.14) 0%, transparent 72%)",
+              "radial-gradient(55% 65% at 50% 100%, rgba(212,175,55,0.16) 0%, transparent 72%)",
           }}
         />
         <div className="relative mx-auto max-w-[1600px] px-6 py-28 sm:px-10 lg:px-14 lg:py-36">
           <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-            (07) — Initiate
+            Ready When You Are
           </p>
-          <Link
-            href="/contact"
-            data-cursor="TALK"
-            className="group mt-6 inline-block"
-          >
+          <Link href="/contact" data-cursor="TALK" className="group mt-6 inline-block">
             <h2 className="font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-light leading-[0.95] tracking-[-0.045em] text-white transition-colors duration-300 group-hover:text-gold-gradient">
               Build with{" "}
               <span className="font-serif italic font-normal text-gold-gradient">

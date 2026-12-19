@@ -12,6 +12,7 @@ import { Footer } from "@/components/navigation/Footer";
 import { AdxBotWidget } from "@/components/chatbot/AdxBotWidget";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { CinemaPreloader } from "@/components/motion/CinemaPreloader";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { ScrollTelemetry } from "@/components/motion/ScrollTelemetry";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -83,6 +84,7 @@ export default function RootLayout({
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {/* Subtle 35mm cinema grain overlay */}
         <div className="film-grain pointer-events-none fixed inset-0 z-[60]" aria-hidden="true" />
+        <CinemaPreloader />
         <SmoothScrollProvider>
           <Header />
           <ScrollTelemetry />

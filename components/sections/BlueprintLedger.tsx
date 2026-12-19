@@ -9,7 +9,7 @@ export function BlueprintLedger() {
         <div className="flex flex-wrap items-end justify-between gap-8 pb-12">
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#E7C96D]">
-              (04) — Execution Ledger
+              (06) — Execution Ledger
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.4rem)] font-light leading-[1.0] tracking-[-0.035em] text-white">
               Delivery{" "}
