@@ -56,7 +56,7 @@ export function Header() {
             : "bg-gradient-to-b from-[#0D0D0D]/72 via-[#0D0D0D]/30 to-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-85"
@@ -83,7 +83,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative text-[13.5px] font-normal tracking-[0.02em] transition-colors ${
+                  className={`relative font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
                     active
                       ? "text-[#E7C96D]"
                       : "text-[#D4D8E0] hover:text-white"
@@ -110,9 +110,9 @@ export function Header() {
                   source_page: pathname,
                 })
               }
-              className="hidden items-center gap-1.5 rounded-full border border-white/30 bg-white/[0.04] px-5 py-2 text-[13px] font-medium text-white backdrop-blur-sm transition-all hover:border-[#D4AF37]/80 hover:bg-[#D4AF37]/10 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.04] px-5 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070708] sm:inline-flex"
             >
-              <span>Start a Conversation</span>
+              <span>Inquire</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
 
@@ -121,7 +121,7 @@ export function Header() {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-white transition-colors hover:border-[#D4AF37]/70 hover:text-[#E7C96D]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-white transition-colors hover:border-[#D4AF37]/70 hover:text-[#E7C96D] lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.6} aria-hidden />
             </button>
