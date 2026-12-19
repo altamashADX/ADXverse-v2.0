@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #08090b;
+  --color-graphite: #0f1115;
+  --color-graphite-elevated: #161920;
+  --color-graphite-border: #262a33;
+  --color-silver: #c8ccd4;
+  --color-silver-muted: #939aa6;
+  --color-silver-subtle: #646b78;
+  --color-gold: #d4af37;
+  --color-gold-light: #e7c96d;
+  --color-gold-muted: #a68728;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #08090b;
+  color: #f4f5f7;
+}
+
+body {
+  background-color: #08090b;
+  color: #f4f5f7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Monumental glassmorphic division cards */
+.glass-division-card {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 25, 32, 0.56) 0%,
+    rgba(10, 12, 16, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    border-color 240ms ease,
+    background 240ms ease,
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.glass-division-card:hover,
+.glass-division-card[data-active="true"] {
+  border-color: rgba(212, 175, 55, 0.62);
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 36, 0.68) 0%,
+    rgba(14, 15, 20, 0.82) 100%
+  );
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 28px rgba(212, 175, 55, 0.12);
+}
+
+/* Metallic silver-white display typography */
+.text-hero-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f2f5 52%, #b6bcc8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural surface panel */
+.surface-panel {
+  background: linear-gradient(180deg, rgba(20, 23, 29, 0.92) 0%, rgba(12, 14, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+@keyframes heroDrift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.4%, 0px);
+  }
+}
+
+.hero-ambient-motion {
+  animation: heroDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ambient-motion {
+    animation: none !important;
+    transform: none !important;
+  }
+}

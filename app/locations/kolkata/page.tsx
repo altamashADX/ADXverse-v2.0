@@ -1,0 +1,126 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { DIVISIONS } from "@/content/divisions";
+import { ADXVERSE } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo/metadata";
+
+export const metadata = buildMetadata({
+  title: "ADXverse Kolkata | Technology, Creativity & Engineering",
+  description:
+    "Connect with ADXverse in Kolkata at 170/1 AJC Bose Road, Kolkata 700014 for AI automation, digital growth, software, signage fabrication and interior design.",
+  path: "/locations/kolkata",
+});
+
+export default function KolkataLocationPage() {
+  return (
+    <div className="bg-[#08090B] pt-24 pb-24 sm:pt-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Locations", path: "/locations/kolkata" },
+            { name: "Kolkata", path: "/locations/kolkata" },
+          ]}
+        />
+
+        <div className="mt-10 grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="font-display text-xs uppercase tracking-[0.24em] text-[#E7C96D]">
+              Kolkata &amp; Eastern India Hub
+            </p>
+            <h1 className="text-hero-gradient mt-4 text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+              ADXverse in Kolkata, West Bengal
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-[1.72] text-[#C8CCD4]">
+              Our initial geographic base serves businesses, corporate teams,
+              institutions and MSMEs across Kolkata and Eastern India—with
+              digital and advisory capability extending across India. Confirm
+              exact site-delivery and installation coverage for each enquiry.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-[#F5F6F8] px-6 py-3.5 text-sm font-semibold text-[#08090B] hover:bg-white"
+            >
+              <span>Discuss a Kolkata Project</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+
+        <section className="grid gap-8 py-14 lg:grid-cols-12">
+          <div className="surface-panel rounded-xl p-7 lg:col-span-5">
+            <h2 className="text-xl font-medium text-white">Verified contact details</h2>
+            <div className="mt-6 space-y-4 text-sm text-[#C8CCD4]">
+              <a
+                href={ADXVERSE.contact.address.mapSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 hover:text-[#E7C96D]"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
+                <span>{ADXVERSE.contact.address.full}</span>
+              </a>
+              <a
+                href={ADXVERSE.contact.phoneHref}
+                className="flex items-center gap-3 hover:text-[#E7C96D]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
+                <span>{ADXVERSE.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={ADXVERSE.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:text-[#E7C96D]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
+                <span>WhatsApp: {ADXVERSE.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={ADXVERSE.contact.publicEmailHref}
+                className="flex items-center gap-3 hover:text-[#E7C96D]"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
+                <span>{ADXVERSE.contact.publicEmail}</span>
+              </a>
+              <a
+                href={ADXVERSE.contact.directEmailHref}
+                className="flex items-center gap-3 hover:text-[#E7C96D]"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
+                <span>{ADXVERSE.contact.directEmail}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl font-light text-white">
+              Available divisions
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {DIVISIONS.map((d) => (
+                <Link
+                  key={d.slug}
+                  href={`/businesses/${d.slug}`}
+                  className="surface-panel group flex items-center justify-between rounded-lg p-5 transition-colors hover:border-[#D4AF37]/50"
+                >
+                  <div>
+                    <h3 className="text-base font-medium text-white">{d.name}</h3>
+                    <p className="mt-1 text-xs text-[#939AA6]">{d.shortTagline}</p>
+                  </div>
+                  <ArrowRight
+                    className="h-4 w-4 text-[#646B78] transition-transform group-hover:translate-x-1 group-hover:text-[#E7C96D]"
+                    aria-hidden
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
