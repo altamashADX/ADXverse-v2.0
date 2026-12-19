@@ -24,10 +24,10 @@
   --color-gold-muted: #9f8126;
   --color-gold-ink: #7d6110;
 
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), var(--font-manrope), sans-serif;
+  --font-serif: var(--font-bodoni-moda), Georgia, serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
 }
 
 html {

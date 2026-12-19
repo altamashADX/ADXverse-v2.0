@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 export function CustomCursor() {
-  const ringRef = useRef<HTMLDivElement | null>(null);
-  const dotRef = useRef<HTMLDivElement | null>(null);
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const coreRef = useRef<HTMLDivElement | null>(null);
   const [label, setLabel] = useState<string>("");
+  const [interactive, setInteractive] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,49 +18,52 @@ export function CustomCursor() {
       return;
     }
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let mx = -120;
+    let my = -120;
+    let ox = -120;
+    let oy = -120;
     let rafId = 0;
 
-    const inspectTarget = (el: Element | null) => {
-      const cursorEl = el?.closest<HTMLElement>("[data-cursor]");
-      if (cursorEl) {
-        setLabel(cursorEl.dataset.cursor || "");
-      } else if (el?.closest("a, button, summary")) {
-        setLabel("•");
+    const inspect = (el: Element | null) => {
+      const tagged = el?.closest<HTMLElement>("[data-cursor]");
+      if (tagged && tagged.dataset.cursor) {
+        setLabel(tagged.dataset.cursor);
+        setInteractive(true);
+      } else if (el?.closest("a, button, summary, input, select, textarea")) {
+        setLabel("");
+        setInteractive(true);
       } else {
         setLabel("");
+        setInteractive(false);
       }
     };
 
     const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      mx = e.clientX;
+      my = e.clientY;
       setVisible(true);
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      if (coreRef.current) {
+        coreRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%) rotate(45deg)`;
       }
-      inspectTarget(e.target as Element | null);
+      inspect(e.target as Element | null);
     };
 
-    // Clear or update contextual label when user scrolls without moving the mouse
     const onScroll = () => {
-      if (mouseX < 0 || mouseY < 0) return;
-      inspectTarget(document.elementFromPoint(mouseX, mouseY));
+      if (mx < 0 || my < 0) return;
+      inspect(document.elementFromPoint(mx, my));
     };
 
     const onLeave = () => {
       setVisible(false);
       setLabel("");
+      setInteractive(false);
     };
 
     const loop = () => {
-      ringX += (mouseX - ringX) * 0.14;
-      ringY += (mouseY - ringY) * 0.14;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      ox += (mx - ox) * 0.16;
+      oy += (my - oy) * 0.16;
+      if (outerRef.current) {
+        outerRef.current.style.transform = `translate3d(${ox}px, ${oy}px, 0) translate(-50%, -50%)`;
       }
       rafId = requestAnimationFrame(loop);
     };
@@ -77,35 +81,57 @@ export function CustomCursor() {
     };
   }, []);
 
-  const expanded = label.length > 0;
-  const hasWord = label.length > 1;
+  const hasWord = label.length > 0;
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-[70] hidden lg:block transition-opacity duration-300 ${
+      className={`pointer-events-none fixed inset-0 z-[75] hidden lg:block transition-opacity duration-250 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
       aria-hidden="true"
     >
+      {/* Unique Architectural Drafting Crosshair / Targeting Bracket Reticle */}
       <div
-        ref={ringRef}
-        className={`fixed top-0 left-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-out ${
-          hasWord
-            ? "h-16 w-16 border-[#D4AF37] bg-[#0D0D0D]/88 shadow-[0_6px_24px_rgba(0,0,0,0.35)] backdrop-blur-sm"
-            : expanded
-              ? "h-10 w-10 border-[#D4AF37]/85 bg-[#D4AF37]/10"
-              : "h-7 w-7 border-[#D4AF37]/50 bg-transparent"
-        }`}
+        ref={outerRef}
+        className="fixed top-0 left-0 flex items-center justify-center"
       >
-        {hasWord && (
-          <span className="font-mono text-[9px] font-medium tracking-[0.14em] text-[#F2DA83]">
-            {label}
-          </span>
+        {hasWord ? (
+          /* Sharp Chamfered Obsidian-Gold Action Tag */
+          <div className="relative flex items-center gap-2 border border-[#D4AF37] bg-[#070708]/92 px-3.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#E7C96D]" />
+            <span className="font-mono text-[9.5px] font-bold tracking-[0.2em] text-[#F5F3EE]">
+              {label}
+            </span>
+          </div>
+        ) : (
+          /* Architectural Diamond & Corner Tick Reticle */
+          <div
+            className={`relative transition-all duration-250 ease-out ${
+              interactive ? "h-10 w-10 rotate-45" : "h-7 w-7 rotate-0"
+            }`}
+          >
+            {/* 4 crisp L-bracket corners */}
+            <span className={`absolute top-0 left-0 h-2 w-2 border-t border-l ${interactive ? "border-[#E7C96D]" : "border-[#D4AF37]/75"}`} />
+            <span className={`absolute top-0 right-0 h-2 w-2 border-t border-r ${interactive ? "border-[#E7C96D]" : "border-[#D4AF37]/75"}`} />
+            <span className={`absolute bottom-0 left-0 h-2 w-2 border-b border-l ${interactive ? "border-[#E7C96D]" : "border-[#D4AF37]/75"}`} />
+            <span className={`absolute bottom-0 right-0 h-2 w-2 border-b border-r ${interactive ? "border-[#E7C96D]" : "border-[#D4AF37]/75"}`} />
+            {/* Subtle hairline cross ticks */}
+            {!interactive && (
+              <>
+                <span className="absolute top-1/2 -left-2 h-[1px] w-1.5 -translate-y-1/2 bg-[#D4AF37]/50" />
+                <span className="absolute top-1/2 -right-2 h-[1px] w-1.5 -translate-y-1/2 bg-[#D4AF37]/50" />
+                <span className="absolute -top-2 left-1/2 h-1.5 w-[1px] -translate-x-1/2 bg-[#D4AF37]/50" />
+                <span className="absolute -bottom-2 left-1/2 h-1.5 w-[1px] -translate-x-1/2 bg-[#D4AF37]/50" />
+              </>
+            )}
+          </div>
         )}
       </div>
+
+      {/* Crisp rotated diamond core */}
       <div
-        ref={dotRef}
-        className={`fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#D4AF37] transition-opacity duration-200 ${
+        ref={coreRef}
+        className={`fixed top-0 left-0 h-1.5 w-1.5 bg-[#E7C96D] transition-opacity duration-150 ${
           hasWord ? "opacity-0" : "opacity-100"
         }`}
       />

@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
-} from "next/font/google";
+import { Bodoni_Moda, Manrope, Space_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import { ADXVERSE, SITE_URL } from "@/lib/site";
 import { Header } from "@/components/navigation/Header";
@@ -18,32 +13,32 @@ import { ScrollTelemetry } from "@/components/motion/ScrollTelemetry";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema/jsonld";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-bodoni-moda",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -78,11 +73,10 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${syne.variable} ${bodoniModa.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-screen bg-[#070708] font-sans text-[#F2EFE9] antialiased selection:bg-[#D4AF37]/30 selection:text-white">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        {/* Subtle 35mm cinema grain overlay */}
         <div className="film-grain pointer-events-none fixed inset-0 z-[60]" aria-hidden="true" />
         <CinemaPreloader />
         <SmoothScrollProvider>

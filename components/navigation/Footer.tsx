@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DIVISIONS } from "@/content/divisions";
 import { ADXVERSE } from "@/lib/site";
+import { ReplayIntroButton } from "@/components/motion/ReplayIntroButton";
 
 export function Footer() {
   return (
@@ -162,9 +163,10 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {ADXVERSE.name}. All rights reserved.
           </p>
-          <p>
-            Kolkata, West Bengal · Eastern India &amp; Beyond
-          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <ReplayIntroButton />
+            <p>Kolkata, West Bengal · Eastern India &amp; Beyond</p>
+          </div>
         </div>
       </div>
     </footer>

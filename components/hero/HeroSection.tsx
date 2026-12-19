@@ -82,11 +82,12 @@ export function HeroSection() {
         >
           <Image
             src="/images/hero-architecture.jpg"
-            alt="Monumental graphite, silver and gold interconnected architectural tower rising above a reflective stone bridge and mist"
+            alt="Sharp high-resolution contemporary obsidian-and-titanium corporate headquarters with architectural skybridges and warm brass lighting"
             fill
             priority
+            quality={95}
             sizes="100vw"
-            className="object-cover object-[72%_44%]"
+            className="object-cover object-[70%_42%]"
           />
         </div>
 
@@ -118,53 +119,45 @@ export function HeroSection() {
 
       {/* Top Architectural Telemetry Strip */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
-        <div className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#E7C96D]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
-          <span>Technology · Creativity · Engineering</span>
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#E7C96D]">
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]" />
+          <span>Building Businesses · Creating Technology · Scaling Innovation</span>
         </div>
-        <span className="hidden font-mono text-[10.5px] tracking-[0.2em] text-[#C5C5C5]/80 md:inline">
-          22.5726° N, 88.3639° E — KOLKATA
+        <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[#C5C5C5]/85 md:inline">
+          KOLKATA, INDIA · SERVING GLOBAL CLIENTS
         </span>
       </div>
 
-      {/* Center Monumental Mixed Grotesk + Serif Headline */}
+      {/* Center Direct Executive Headline — crystal clear for local & international buyers */}
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1600px] flex-col justify-center px-6 py-10 sm:px-10 lg:px-14">
-        <h1 className="max-w-[13ch] font-display text-[clamp(3rem,7.2vw,6.7rem)] font-light leading-[0.95] tracking-[-0.045em] text-[#F5F3EE] drop-shadow-[0_12px_38px_rgba(0,0,0,0.45)]">
-          Building{" "}
-          <span className="font-serif italic font-normal tracking-[-0.02em] text-gold-gradient">
-            Businesses.
-          </span>
+        <h1 className="max-w-[16ch] font-display text-[clamp(2.55rem,5.7vw,5.4rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#F5F3EE] drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+          Technology, Branding
           <br />
-          Creating{" "}
-          <span className="font-serif italic font-normal tracking-[-0.02em] text-white">
-            Technology.
-          </span>
-          <br />
-          Scaling{" "}
-          <span className="font-serif italic font-normal tracking-[-0.02em] text-hero-gradient">
-            Innovation.
+          &amp; Engineering for{" "}
+          <span className="font-serif italic font-normal tracking-[-0.01em] text-gold-gradient">
+            Modern Businesses.
           </span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-[15px] leading-[1.7] text-[#DDE1E8] sm:text-[16px]">
-          Five independent, equal-authority divisions engineered to solve real
-          commercial problems—from AI automation and digital flagships to
-          physical signage, fabrication and landmark interiors.
+        <p className="mt-6 max-w-2xl text-[15px] leading-[1.72] text-[#E5E7EB] sm:text-[16.5px]">
+          AI automation, digital marketing, custom software, commercial signage
+          and interior design — delivered by five specialised divisions under
+          one accountable group.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <Link
             href="/contact"
-            data-cursor="BUILD"
+            data-cursor="START"
             onClick={() =>
               trackEvent("cta_click", {
                 cta_location: "hero_primary",
                 source_page: "/",
               })
             }
-            className="group inline-flex items-center gap-3 rounded-full bg-[#F5F3EE] px-7 py-3.5 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-[#070708] shadow-[0_16px_42px_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-[#D4AF37]"
+            className="group inline-flex items-center gap-3 bg-[#F5F3EE] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#070708] shadow-[0_16px_42px_rgba(0,0,0,0.45)] transition-all duration-300 hover:bg-[#D4AF37]"
           >
-            <span>Start a Project</span>
+            <span>Discuss Your Project</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden
@@ -173,15 +166,15 @@ export function HeroSection() {
 
           <a
             href="#configurator"
-            className="rounded-full border border-white/30 bg-black/30 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-[#D4AF37] hover:text-[#F2DA83]"
+            className="border border-white/35 bg-black/35 px-6 py-3.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-[#D4AF37] hover:text-[#F2DA83]"
           >
-            Find Your Solution
+            Find Your Service
           </a>
 
           <button
             type="button"
             onClick={openAdxBot}
-            className="link-sweep font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] hover:text-[#E7C96D]"
+            className="link-sweep font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#F2EFE9] hover:text-[#E7C96D]"
           >
             <MessageSquareText className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden />
             <span>Ask ADX Bot</span>

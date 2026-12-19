@@ -1,77 +1,181 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+const FRAMES = [0, 1, 2, 3, 4, 5];
 
 export function CinemaPreloader() {
-  const [phase, setPhase] = useState<"visible" | "lifting" | "done">("done");
-  const [count, setCount] = useState(0);
+  const [phase, setPhase] = useState<"hidden" | "active" | "warp">("hidden");
+  const [progress, setProgress] = useState(0);
+
+  const runSequence = useCallback(() => {
+    setPhase("active");
+    setProgress(0);
+    const start = performance.now();
+    const duration = 1550;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      // Smooth accelerate-then-settle curve
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setProgress(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setPhase("warp");
+        window.setTimeout(() => {
+          setPhase("hidden");
+        }, 680);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let cancel: (() => void) | undefined;
+
+    // Allow manual replay anytime from footer or console
+    const handleReplay = () => {
+      if (cancel) cancel();
+      cancel = runSequence();
+    };
+    window.addEventListener("adxverse:replay-intro", handleReplay);
+
+    let firstRun = false;
     try {
-      if (sessionStorage.getItem("adxverse_intro_seen") === "1") return;
-      sessionStorage.setItem("adxverse_intro_seen", "1");
+      if (sessionStorage.getItem("adxverse_intro_v3") !== "1") {
+        sessionStorage.setItem("adxverse_intro_v3", "1");
+        firstRun = true;
+      }
     } catch {
-      return;
+      firstRun = false;
     }
 
-    const startRaf = window.requestAnimationFrame(() => setPhase("visible"));
-    const start = performance.now();
-    const duration = 760;
-    let tickRaf = 0;
+    if (firstRun) {
+      const r = window.requestAnimationFrame(() => {
+        cancel = runSequence();
+      });
+      return () => {
+        window.cancelAnimationFrame(r);
+        if (cancel) cancel();
+        window.removeEventListener("adxverse:replay-intro", handleReplay);
+      };
+    }
 
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * 100));
-      if (progress < 1) {
-        tickRaf = window.requestAnimationFrame(tick);
-      } else {
-        setPhase("lifting");
-        window.setTimeout(() => setPhase("done"), 620);
-      }
-    };
-
-    tickRaf = window.requestAnimationFrame(tick);
     return () => {
-      window.cancelAnimationFrame(startRaf);
-      window.cancelAnimationFrame(tickRaf);
+      if (cancel) cancel();
+      window.removeEventListener("adxverse:replay-intro", handleReplay);
     };
-  }, []);
+  }, [runSequence]);
 
-  if (phase === "done") return null;
+  if (phase === "hidden") return null;
+
+  const scaleDrive = 0.65 + (progress / 100) * 1.15;
+  const stageWord =
+    progress < 32
+      ? "ENTERING THE ECOSYSTEM"
+      : progress < 72
+        ? "VERSING INTO"
+        : "WELCOME TO";
 
   return (
     <div
-      aria-hidden="true"
-      className={`fixed inset-0 z-[90] flex flex-col items-center justify-between bg-[#070708] px-8 py-10 text-[#F2EFE9] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        phase === "lifting" ? "-translate-y-full" : "translate-y-0"
+      aria-live="polite"
+      aria-label="Entering ADXverse"
+      className={`fixed inset-0 z-[95] flex flex-col items-center justify-between overflow-hidden bg-[#060607] px-8 py-9 text-[#F2EFE9] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        phase === "warp" ? "scale-[1.22] opacity-0 pointer-events-none" : "scale-100 opacity-100"
       }`}
     >
-      <div className="flex w-full max-w-[1600px] items-center justify-between font-mono text-[10px] uppercase tracking-[0.24em] text-[#787E8A]">
-        <span>ADXverse</span>
-        <span>Kolkata · 22.57° N</span>
+      {/* Dimensional Vanishing-Point Axis Lines */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+      >
+        <line x1="0" y1="0" x2="500" y2="500" stroke="#D4AF37" strokeWidth="0.7" />
+        <line x1="1000" y1="0" x2="500" y2="500" stroke="#D4AF37" strokeWidth="0.7" />
+        <line x1="0" y1="1000" x2="500" y2="500" stroke="#D4AF37" strokeWidth="0.7" />
+        <line x1="1000" y1="1000" x2="500" y2="500" stroke="#D4AF37" strokeWidth="0.7" />
+        <line x1="500" y1="0" x2="500" y2="1000" stroke="rgba(255,255,255,0.18)" strokeWidth="0.5" />
+        <line x1="0" y1="500" x2="1000" y2="500" stroke="rgba(255,255,255,0.18)" strokeWidth="0.5" />
+      </svg>
+
+      {/* Expanding Concentric Diamond Tunnel Pulling You Into ADXverse */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        {FRAMES.map((i) => {
+          const depth = ((i / FRAMES.length) + progress / 100) % 1;
+          const size = 90 + depth * 920;
+          const opacity = Math.sin(depth * Math.PI) * (i % 2 === 0 ? 0.52 : 0.28);
+          return (
+            <div
+              key={i}
+              style={{
+                width: `${size}px`,
+                height: `${size}px`,
+                opacity,
+                transform: `rotate(${45 + depth * 12}deg) scale(${phase === "warp" ? 2.4 : 1})`,
+                borderColor: i % 2 === 0 ? "#D4AF37" : "rgba(255,255,255,0.5)",
+              }}
+              className="absolute border transition-transform duration-500 ease-out"
+            />
+          );
+        })}
       </div>
 
-      <div className="flex flex-col items-center gap-6">
-        <div className="flex h-12 w-12 items-center justify-center border border-[#D4AF37]/70 bg-[#D4AF37]/10">
-          <div className="h-4 w-4 rotate-45 border border-[#F2DA83]" />
-        </div>
-        <p className="font-display text-3xl font-light tracking-[0.18em] sm:text-4xl">
-          ADX<span className="font-serif italic tracking-normal text-[#E7C96D]">verse</span>
+      {/* Top Coordinates */}
+      <div className="relative z-10 flex w-full max-w-[1600px] items-center justify-between font-mono text-[10px] uppercase tracking-[0.26em] text-[#8E939E]">
+        <span>22.5726° N · 88.3639° E</span>
+        <span>05 DIVISIONS · ONE CORE</span>
+      </div>
+
+      {/* Center Kinetic Typography */}
+      <div
+        className="relative z-10 flex flex-col items-center text-center"
+        style={{
+          transform: `scale(${phase === "warp" ? 1.45 : Math.min(scaleDrive * 0.72 + 0.32, 1.06)})`,
+          transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+      >
+        <p className="font-mono text-[11px] uppercase tracking-[0.38em] text-[#E7C96D]">
+          {stageWord}
         </p>
-        <div className="h-[1px] w-48 overflow-hidden bg-white/15">
+
+        <div className="mt-4 flex items-center gap-4">
+          <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
+          <p className="font-display text-[clamp(2.5rem,7vw,5.8rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+            ADX<span className="font-serif italic font-normal text-[#E7C96D]">verse</span>
+          </p>
+          <span className="hidden h-[1px] w-10 bg-[#D4AF37]/60 sm:block" />
+        </div>
+
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-[#9A9FA8]">
+          Technology · Creativity · Engineering
+        </p>
+      </div>
+
+      {/* Bottom Calibrated Rail */}
+      <div className="relative z-10 w-full max-w-[1600px]">
+        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.22em]">
+          <span className="text-[#8E939E]">SYNCHRONISING PORTAL</span>
+          <span className="text-[#F2DA83]">{String(progress).padStart(3, "0")}%</span>
+        </div>
+        <div className="mt-3 h-[1px] w-full overflow-hidden bg-white/15">
           <div
-            className="h-full bg-gradient-to-r from-[#D4AF37] to-[#F5E096]"
-            style={{ width: `${count}%` }}
+            className="h-full bg-gradient-to-r from-[#D4AF37]/40 via-[#F2DA83] to-[#D4AF37]"
+            style={{ width: `${progress}%` }}
           />
         </div>
-      </div>
-
-      <div className="flex w-full max-w-[1600px] items-center justify-between font-mono text-[11px] tracking-[0.2em]">
-        <span className="text-[#787E8A]">INITIALISING ECOSYSTEM</span>
-        <span className="text-[#E7C96D]">{String(count).padStart(3, "0")}%</span>
       </div>
     </div>
   );
