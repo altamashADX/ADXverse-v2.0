@@ -1,139 +1,209 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { DIVISIONS } from "@/content/divisions";
 import { ADXVERSE } from "@/lib/site";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
-  title: "About ADXverse | Our Vision & Businesses",
+  title: "About ADXverse | Technology, Creativity & Engineering Group",
   description:
-    "Discover ADXverse, its five equal-priority business divisions, operating philosophy and approach to technology, creativity and engineering.",
+    "Understand ADXverse's philosophy, multi-division operating model, long-term technology vision and honest approach to solving real commercial problems.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#08090B] pt-24 pb-24 sm:pt-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <Breadcrumbs
-          items={[
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-          ]}
-        />
-
-        <div className="mt-10 max-w-4xl border-b border-white/10 pb-14">
-          <p className="font-display text-xs uppercase tracking-[0.24em] text-[#E7C96D]">
-            About ADXverse
+    <div className="pt-20">
+      {/* Dark Hero */}
+      <section className="relative bg-[#0D0D0D] text-white">
+        <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "About", path: "/about" },
+            ]}
+          />
+          <p className="mt-8 font-display text-xs uppercase tracking-[0.24em] text-[#E7C96D]">
+            About {ADXVERSE.name}
           </p>
-          <h1 className="text-hero-gradient mt-4 text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-            One group connecting technology, creativity and real-world engineering.
+          <h1 className="text-hero-gradient mt-4 max-w-4xl text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.6rem]">
+            {ADXVERSE.tagline}
           </h1>
-          <p className="mt-6 text-base leading-[1.75] text-[#C8CCD4] sm:text-lg">
-            ADXverse is a multi-division business group designed around a simple
-            reality: modern businesses rarely need only a logo, only software, or
-            only a physical signboard in isolation. By uniting five focused
-            divisions under one accountable architecture, ADXverse supports both
-            specialist single-division requirements and coordinated programmes.
+          <p className="mt-6 max-w-3xl text-base leading-[1.75] text-[#C8CCD4] sm:text-lg">
+            ADXverse is a technology, creativity and engineering group built to
+            solve real commercial problems, develop proprietary technology and
+            create scalable business systems. Rather than operating as an
+            isolated single-service agency, it connects five accountable
+            divisions around shared engineering standards.
           </p>
         </div>
+      </section>
 
-        <section className="grid gap-10 py-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="text-2xl font-light text-white sm:text-3xl">
-              Operating philosophy
-            </h2>
-            <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#B8BEC9]">
+      {/* Architectural White — Why ADXverse Exists & Operating Model */}
+      <section className="bg-white text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="font-display text-xs uppercase tracking-[0.22em] text-[#8A6B13]">
+                Why ADXverse Exists
+              </p>
+              <h2 className="mt-4 text-3xl font-light leading-[1.15] text-[#141518]">
+                Bridging strategy, software and physical execution.
+              </h2>
+            </div>
+            <div className="space-y-5 text-[15.5px] leading-[1.78] text-[#4B5059] lg:col-span-7">
               <p>
-                Every division—ADX AI, ADX Growth, ADX Digital, ADX Nexus and
-                ADX Studios—carries equal priority and clear domain ownership.
-                Each serves distinct commercial needs while sharing consistent
-                standards of discovery, documentation and transparency.
+                Businesses—especially Indian MSMEs starting from Kolkata and
+                Eastern India—routinely face a costly coordination gap. One
+                vendor handles branding, another builds a website, a third
+                attempts automation, and separate fabricators execute physical
+                signage or interiors. None shares context or accountability.
               </p>
               <p>
-                We begin with Kolkata and Eastern India, building toward
-                broader India-wide capability. Service availability, site
-                coverage, timelines and commercial terms are verified honestly
-                for each project before execution begins.
-              </p>
-              <p>
-                We deliberately publish only verified information—no invented
-                rankings, testimonials, awards, unapproved client lists or
-                speculative pricing guarantees.
+                ADXverse addresses that gap with a deliberate progression model:
+                services deliver immediate commercial value and real operational
+                insight; recurring bottlenecks reveal repeatable solutions;
+                validated solutions evolve into proprietary software initiatives
+                such as ADX OS; and proven products create the foundation for
+                scalable industry platforms over time.
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="surface-panel rounded-xl p-7 sm:p-8">
+          <div className="editorial-rule-light my-14" />
+
+          {/* Mission & Vision */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-[#141518]/10 bg-[#F4F3EF] p-8">
+              <p className="font-display text-xs uppercase tracking-[0.2em] text-[#8A6B13]">
+                Mission
+              </p>
+              <p className="mt-4 text-lg font-light leading-relaxed text-[#141518]">
+                Solve real operational, brand, software and spatial problems with
+                technical precision, commercial honesty and dependable execution
+                across five connected divisions.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#141518]/10 bg-[#0D0D0D] p-8 text-white">
               <p className="font-display text-xs uppercase tracking-[0.2em] text-[#E7C96D]">
-                Verified Group Record
+                Long-Term Vision
               </p>
-              <dl className="mt-6 space-y-4 text-sm">
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="text-xs text-[#7D8593]">Official Name</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.name}</dd>
-                </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="text-xs text-[#7D8593]">Website</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.siteUrl}</dd>
-                </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="text-xs text-[#7D8593]">Address</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.contact.address.full}</dd>
-                </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="text-xs text-[#7D8593]">Phone &amp; WhatsApp</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.contact.phoneDisplay}</dd>
-                </div>
-                <div className="border-b border-white/10 pb-3">
-                  <dt className="text-xs text-[#7D8593]">General Email</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.contact.publicEmail}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-[#7D8593]">Direct Email</dt>
-                  <dd className="mt-1 text-white">{ADXVERSE.contact.directEmail}</dd>
-                </div>
-              </dl>
+              <p className="mt-4 text-lg font-light leading-relaxed text-[#F0F2F5]">
+                Build a credible, professionally managed technology and
+                engineering group rooted in Eastern India—scaling validated
+                solutions into products and platforms serving wider Indian and
+                international markets.
+              </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="border-t border-white/10 pt-14">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-2xl font-light text-white sm:text-3xl">
-              Our five business divisions
-            </h2>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 text-sm text-[#E7C96D] hover:text-white"
-            >
-              <span>Discuss a requirement</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {DIVISIONS.map((d) => (
-              <Link
-                key={d.slug}
-                href={`/businesses/${d.slug}`}
-                className="surface-panel group rounded-xl p-5 transition-colors hover:border-[#D4AF37]/50"
-              >
-                <span className="font-display text-xs text-[#D4AF37]">{d.index}</span>
-                <h3 className="mt-2 text-lg font-medium text-white">{d.name}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#939AA6]">
-                  {d.shortTagline}
+      {/* Core Philosophy Grid */}
+      <section className="bg-[#111113] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
+          <p className="font-display text-xs uppercase tracking-[0.22em] text-[#E7C96D]">
+            Operating Principles
+          </p>
+          <h2 className="mt-3 text-3xl font-light text-white">
+            The philosophy guiding every division
+          </h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ADXVERSE.philosophy.map((p, idx) => (
+              <div key={p.title} className="surface-panel rounded-xl p-6">
+                <span className="font-display text-xs tracking-[0.2em] text-[#D4AF37]">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-4 text-base font-medium text-white">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-xs leading-[1.68] text-[#989EA8]">
+                  {p.detail}
                 </p>
-                <ArrowRight
-                  className="mt-4 h-4 w-4 text-[#646B78] transition-transform group-hover:translate-x-1 group-hover:text-[#E7C96D]"
-                  aria-hidden
-                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Divisions & Future Strategic Opportunities */}
+      <section className="bg-[#F4F3EF] text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
+          <p className="font-display text-xs uppercase tracking-[0.22em] text-[#8A6B13]">
+            Current Structure
+          </p>
+          <h2 className="mt-3 text-3xl font-light text-[#141518]">
+            Five currently operating, equal-priority divisions
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {DIVISIONS.map((div) => (
+              <Link
+                key={div.slug}
+                href={`/businesses/${div.slug}`}
+                className="surface-light group flex flex-col justify-between rounded-xl p-5"
+              >
+                <div>
+                  <span className="font-display text-xs tracking-[0.2em] text-[#8A6B13]">
+                    {div.index}
+                  </span>
+                  <h3 className="mt-3 text-base font-medium text-[#141518] group-hover:text-[#8A6B13]">
+                    {div.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4B5059]">
+                    {div.shortTagline}
+                  </p>
+                </div>
+                <ArrowRight className="mt-4 h-4 w-4 text-[#8A6B13]" />
               </Link>
             ))}
           </div>
-        </section>
-      </div>
+
+          <div className="mt-14 rounded-xl border border-[#141518]/12 bg-white p-7 sm:p-8">
+            <p className="font-display text-xs uppercase tracking-[0.2em] text-[#666C77]">
+              Long-Term Exploratory Options
+            </p>
+            <h3 className="mt-2 text-xl font-medium text-[#141518]">
+              Future opportunities (not currently operating divisions)
+            </h3>
+            <p className="mt-2 max-w-3xl text-sm text-[#4B5059]">
+              Our group architecture preserves room to expand into adjacent
+              domains once operational demand and verified capabilities justify
+              it. The following names represent exploratory future concepts only:
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {ADXVERSE.futureOpportunities.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-lg border border-dashed border-[#141518]/20 bg-[#F4F3EF] p-4"
+                >
+                  <p className="text-sm font-medium text-[#141518]">{item.name}</p>
+                  <p className="mt-1 text-xs text-[#666C77]">{item.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-[#0D0D0D] p-8 text-white sm:p-10">
+            <div>
+              <h2 className="text-2xl font-light">
+                Want to explore working with ADXverse?
+              </h2>
+              <p className="mt-2 text-sm text-[#B8BEC9]">
+                Based at {ADXVERSE.contact.address.full} · {ADXVERSE.contact.phoneDisplay}
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-white px-6 py-3 text-sm font-semibold text-[#0D0D0D] hover:bg-[#E7C96D]"
+            >
+              <span>Start a Conversation</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

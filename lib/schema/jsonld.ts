@@ -87,3 +87,71 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function articleSchema(article: {
+  slug: string;
+  title: string;
+  directAnswer: string;
+  author: string;
+  datePublished: string;
+  dateReviewed: string;
+  category: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${SITE_URL}/insights/${article.slug}#article`,
+    headline: article.title,
+    description: article.directAnswer,
+    articleSection: article.category,
+    datePublished: article.datePublished,
+    dateModified: article.dateReviewed,
+    author: {
+      "@type": "Organization",
+      name: article.author,
+      url: `${SITE_URL}/`,
+    },
+    publisher: { "@id": ADXVERSE.organizationId },
+    mainEntityOfPage: `${SITE_URL}/insights/${article.slug}`,
+    inLanguage: ADXVERSE.inLanguage,
+  };
+}
+
+export function contactPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${SITE_URL}/contact#contactpage`,
+    url: `${SITE_URL}/contact`,
+    name: `Contact ${ADXVERSE.name}`,
+    description: `Contact ${ADXVERSE.name} for AI automation, branding & SEO, software development, signage & fabrication, or interior & spatial design enquiries.`,
+    mainEntity: { "@id": ADXVERSE.organizationId },
+    inLanguage: ADXVERSE.inLanguage,
+  };
+}
+
+export function localBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/locations/kolkata#localbusiness`,
+    name: ADXVERSE.name,
+    url: `${SITE_URL}/locations/kolkata`,
+    parentOrganization: { "@id": ADXVERSE.organizationId },
+    telephone: `+91-${ADXVERSE.contact.phoneRaw}`,
+    email: ADXVERSE.contact.publicEmail,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ADXVERSE.contact.address.streetAddress,
+      addressLocality: ADXVERSE.contact.address.addressLocality,
+      addressRegion: ADXVERSE.contact.address.addressRegion,
+      postalCode: ADXVERSE.contact.address.postalCode,
+      addressCountry: ADXVERSE.contact.address.addressCountry,
+    },
+    areaServed: [
+      { "@type": "City", name: "Kolkata" },
+      { "@type": "AdministrativeArea", name: "West Bengal" },
+      { "@type": "Country", name: "India" },
+    ],
+  };
+}

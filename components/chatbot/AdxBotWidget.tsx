@@ -49,6 +49,7 @@ export function AdxBotWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [detectedDivision, setDetectedDivision] = useState("multi-division");
+  const [providerLabel, setProviderLabel] = useState<string>("Grounded knowledge assistant");
 
   // Lead handoff form state
   const [leadName, setLeadName] = useState("");
@@ -139,6 +140,7 @@ export function AdxBotWidget() {
       const data = (await res.json()) as {
         ok?: boolean;
         reply?: string;
+        provider?: "gemini" | "openai" | "local-grounded";
         recommendedDivision?: string;
         citations?: { title: string; url: string }[];
         suggestLeadCapture?: boolean;
@@ -157,6 +159,12 @@ export function AdxBotWidget() {
           },
         ]);
         return;
+      }
+
+      if (data.provider === "gemini" || data.provider === "openai") {
+        setProviderLabel("Live LLM · Grounded in approved info");
+      } else if (data.provider === "local-grounded") {
+        setProviderLabel("Deterministic mode · Approved knowledge base");
       }
 
       if (data.recommendedDivision) {
@@ -263,7 +271,7 @@ export function AdxBotWidget() {
           type="button"
           onClick={toggleOpen}
           aria-label="Open ADX Bot"
-          className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/65 bg-[#0D0F14]/92 px-4 py-3 text-xs font-medium tracking-wide text-white shadow-[0_14px_40px_rgba(0,0,0,0.6),0_0_24px_rgba(212,175,55,0.18)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:border-[#E7C96D] hover:bg-[#14171F]"
+          className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0D0D0D]/88 px-3.5 py-2.5 text-[11px] font-medium tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all hover:scale-[1.03] hover:border-[#E7C96D] hover:bg-[#171717]"
         >
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#E7C96D]">
             <Bot className="h-3.5 w-3.5" aria-hidden />
@@ -291,7 +299,7 @@ export function AdxBotWidget() {
                   ADX Bot
                 </p>
                 <p className="text-[10.5px] text-[#939AA6]">
-                  AI assistant · Grounded in approved ADXverse info
+                  {providerLabel}
                 </p>
               </div>
             </div>
@@ -362,7 +370,7 @@ export function AdxBotWidget() {
                             href={c.url}
                             className="inline-flex items-center gap-1 rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10.5px] text-[#E7C96D] transition-colors hover:border-[#D4AF37]/50"
                           >
-                            <span>{c.url}</span>
+                            <span>{c.title}</span>
                             <ArrowUpRight className="h-2.5 w-2.5" aria-hidden />
                           </Link>
                         ))}

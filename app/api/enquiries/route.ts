@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
     email: data.email || undefined,
     phone: data.phone || undefined,
     division: data.division,
+    service: data.service || undefined,
     location: data.location || undefined,
     budget: data.budget || undefined,
     timeline: data.timeline || undefined,

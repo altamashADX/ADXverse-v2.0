@@ -26,7 +26,13 @@ export function EnquiryForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [division, setDivision] = useState(defaultDivision);
+  const [service, setService] = useState("");
   const [location, setLocation] = useState("");
+
+  const activeDivisionObj = DIVISIONS.find((d) => d.slug === division);
+  const serviceOptions = activeDivisionObj
+    ? activeDivisionObj.subservices.map((s) => s.title)
+    : [];
   const [budget, setBudget] = useState("Prefer to discuss");
   const [timeline, setTimeline] = useState("Flexible / exploring");
   const [requirement, setRequirement] = useState("");
@@ -73,6 +79,7 @@ export function EnquiryForm({
           email,
           phone,
           division,
+          service,
           location,
           budget,
           timeline,
@@ -252,7 +259,10 @@ export function EnquiryForm({
           <select
             id="eq-division"
             value={division}
-            onChange={(e) => setDivision(e.target.value)}
+            onChange={(e) => {
+              setDivision(e.target.value);
+              setService("");
+            }}
             className={inputClass}
           >
             <option value="multi-division">Not sure / Multi-division</option>
@@ -263,6 +273,32 @@ export function EnquiryForm({
             ))}
           </select>
         </div>
+        <div>
+          <label htmlFor="eq-service" className={labelClass}>
+            Specific service (optional)
+          </label>
+          <select
+            id="eq-service"
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            disabled={serviceOptions.length === 0}
+            className={`${inputClass} disabled:opacity-50`}
+          >
+            <option value="">
+              {serviceOptions.length > 0
+                ? "Select a focus area"
+                : "Select a division first"}
+            </option>
+            {serviceOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="eq-location" className={labelClass}>
             City / site location
@@ -276,9 +312,6 @@ export function EnquiryForm({
             className={inputClass}
           />
         </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="eq-budget" className={labelClass}>
             Scope / engagement type
@@ -296,6 +329,9 @@ export function EnquiryForm({
             ))}
           </select>
         </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="eq-timeline" className={labelClass}>
             Preferred timeline
@@ -307,6 +343,24 @@ export function EnquiryForm({
             className={inputClass}
           >
             {TIMELINE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="eq-source" className={labelClass}>
+            How did you hear about us? (optional)
+          </label>
+          <select
+            id="eq-source"
+            value={source}
+            onChange={(e) => setSource(e.target.value)}
+            className={inputClass}
+          >
+            <option value="">Select an option</option>
+            {DISCOVERY_SOURCES.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
@@ -328,25 +382,6 @@ export function EnquiryForm({
           placeholder="Briefly describe what you are trying to build, improve or execute..."
           className={inputClass}
         />
-      </div>
-
-      <div>
-        <label htmlFor="eq-source" className={labelClass}>
-          How did you hear about us? (optional)
-        </label>
-        <select
-          id="eq-source"
-          value={source}
-          onChange={(e) => setSource(e.target.value)}
-          className={inputClass}
-        >
-          <option value="">Select an option</option>
-          {DISCOVERY_SOURCES.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
       </div>
 
       <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#939AA6]">

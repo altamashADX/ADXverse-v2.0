@@ -13,15 +13,64 @@ function normalizeHttpsUrl(raw?: string): string | null {
 
 export const ADXVERSE = {
   name: "ADXverse",
-  tagline: "Technology, Creativity & Engineering Group",
+  tagline: "Building Businesses. Creating Technology. Scaling Innovation.",
+  shortDescriptor: "Technology, Creativity & Engineering Group",
   siteUrl: SITE_URL,
   organizationId: `${SITE_URL}/#organization`,
   websiteId: `${SITE_URL}/#website`,
   inLanguage: "en-IN",
   description:
-    "ADXverse brings technology, creativity and engineering together to build intelligent systems, digital experiences and real-world business solutions.",
+    "ADXverse is a technology, creativity and engineering group solving real commercial problems, developing proprietary technology and building scalable business systems across five connected divisions.",
   primaryGeography: "Kolkata, West Bengal",
-  expansionGeography: "Eastern India and India",
+  expansionGeography: "Eastern India, India and international markets",
+  futureOpportunities: [
+    {
+      name: "ADX Commerce",
+      note: "Exploratory future opportunity — not a currently operating division.",
+    },
+    {
+      name: "ADX Ventures",
+      note: "Exploratory future opportunity — not a currently operating division.",
+    },
+    {
+      name: "ADX Agri",
+      note: "Exploratory future opportunity — not a currently operating division.",
+    },
+  ],
+  philosophy: [
+    {
+      title: "Build before making claims",
+      detail: "Demonstrate competence through working systems, sound engineering and verified proof rather than exaggerated promises.",
+    },
+    {
+      title: "Solve real operational problems",
+      detail: "Start with genuine customer friction and commercial bottlenecks before recommending technology or creative investment.",
+    },
+    {
+      title: "Use technology intelligently",
+      detail: "Separate deterministic rules from AI models—applying complexity only where it produces durable, measurable value.",
+    },
+    {
+      title: "Create measurable commercial value",
+      detail: "Anchor initiatives to qualified enquiries, reduced manual effort, brand clarity or built physical reliability.",
+    },
+    {
+      title: "Develop proprietary IP",
+      detail: "Turn recurring client learnings into reusable frameworks, internal tools and scalable software initiatives such as ADX OS.",
+    },
+    {
+      title: "Build accountable divisions",
+      detail: "Five equal-priority divisions operate with clear domain responsibility while sharing infrastructure and standards.",
+    },
+    {
+      title: "Prioritise execution over hype",
+      detail: "Clear specs, realistic timelines, honest scope boundaries and dependable handover outlast marketing buzzwords.",
+    },
+    {
+      title: "Scale through repeatable systems",
+      detail: "Services generate immediate value and insight; validated solutions evolve into products and eventually platforms.",
+    },
+  ],
   contact: {
     phoneRaw: "9330388612",
     phoneDisplay: "+91 93303 88612",

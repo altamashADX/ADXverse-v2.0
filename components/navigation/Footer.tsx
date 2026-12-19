@@ -5,34 +5,45 @@ import { ADXVERSE } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#07080A] text-[#C8CCD4]">
+    <footer className="border-t border-white/10 bg-[#0A0A0B] text-[#C5C5C5]">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="font-display text-lg font-medium tracking-[0.26em] text-white"
+              className="inline-flex items-center gap-2.5 text-white"
+              aria-label="ADXverse Home"
             >
-              ADXVERSE
+              <span
+                aria-hidden
+                className="inline-flex h-7 w-7 items-center justify-center border border-[#D4AF37]/65 bg-[#D4AF37]/10"
+              >
+                <span className="h-2.5 w-2.5 rotate-45 border border-[#E7C96D]" />
+              </span>
+              <span className="font-display text-lg font-medium tracking-[0.14em]">
+                ADX<span className="font-light text-[#C5C5C5]">verse</span>
+              </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#939AA6]">
-              A technology, creativity and engineering group operating through
-              five connected divisions. Focused on Kolkata and Eastern India,
-              with ambitions across India.
+            <p className="mt-4 font-display text-xs uppercase tracking-[0.16em] text-[#E7C96D]">
+              {ADXVERSE.tagline}
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#989EA8]">
+              A technology, creativity and engineering group solving real
+              commercial problems through five independent, connected divisions.
             </p>
             <div className="mt-6 space-y-2.5 text-sm">
               <a
                 href={ADXVERSE.contact.address.mapSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-2.5 text-[#C8CCD4] transition-colors hover:text-[#E7C96D]"
+                className="flex items-start gap-2.5 text-[#C5C5C5] transition-colors hover:text-[#E7C96D]"
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                 <span>{ADXVERSE.contact.address.full}</span>
               </a>
               <a
                 href={ADXVERSE.contact.phoneHref}
-                className="flex items-center gap-2.5 text-[#C8CCD4] transition-colors hover:text-[#E7C96D]"
+                className="flex items-center gap-2.5 text-[#C5C5C5] transition-colors hover:text-[#E7C96D]"
               >
                 <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                 <span>{ADXVERSE.contact.phoneDisplay}</span>
@@ -41,14 +52,14 @@ export function Footer() {
                 href={ADXVERSE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-[#C8CCD4] transition-colors hover:text-[#E7C96D]"
+                className="flex items-center gap-2.5 text-[#C5C5C5] transition-colors hover:text-[#E7C96D]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                 <span>WhatsApp: {ADXVERSE.contact.phoneDisplay}</span>
               </a>
               <a
                 href={ADXVERSE.contact.publicEmailHref}
-                className="flex items-center gap-2.5 text-[#C8CCD4] transition-colors hover:text-[#E7C96D]"
+                className="flex items-center gap-2.5 text-[#C5C5C5] transition-colors hover:text-[#E7C96D]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                 <span>{ADXVERSE.contact.publicEmail}</span>
@@ -65,9 +76,12 @@ export function Footer() {
                 <li key={d.slug}>
                   <Link
                     href={`/businesses/${d.slug}`}
-                    className="transition-colors hover:text-white"
+                    className="inline-flex items-baseline gap-2 transition-colors hover:text-white"
                   >
-                    {d.name}
+                    <span className="font-display text-[11px] text-[#6C727D]">
+                      {d.index}
+                    </span>
+                    <span>{d.name}</span>
                   </Link>
                 </li>
               ))}
@@ -119,7 +133,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
                 <Link href="/contact" className="transition-colors hover:text-white">
-                  Discuss a Project
+                  Discuss Your Project
                 </Link>
               </li>
               <li>
@@ -144,10 +158,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#646B78] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {ADXVERSE.name}. All rights reserved.</p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#6C727D] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Technology · Creativity · Engineering — Kolkata, West Bengal, India
+            © {new Date().getFullYear()} {ADXVERSE.name}. All rights reserved.
+          </p>
+          <p>
+            Kolkata, West Bengal · Eastern India &amp; Beyond
           </p>
         </div>
       </div>

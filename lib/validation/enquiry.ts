@@ -28,6 +28,7 @@ export const enquirySchema = z
       .optional()
       .or(z.literal("")),
     division: z.enum(DIVISION_SLUGS).default("multi-division"),
+    service: z.string().trim().max(160).optional().or(z.literal("")),
     location: z.string().trim().max(160).optional().or(z.literal("")),
     budget: z.string().trim().max(100).optional().or(z.literal("")),
     timeline: z.string().trim().max(100).optional().or(z.literal("")),

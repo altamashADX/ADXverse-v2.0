@@ -1,6 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Bot, Compass, Layers3, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Cpu,
+  Layers3,
+  Plus,
+  Repeat,
+  ShieldCheck,
+  Target,
+} from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { EcosystemExplorer } from "@/components/sections/EcosystemExplorer";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { DivisionIcon } from "@/components/divisions/DivisionIcon";
 import { DIVISIONS } from "@/content/divisions";
 import { INDUSTRIES } from "@/content/industries";
@@ -11,340 +23,581 @@ import { ADXVERSE } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
-  title: "ADXverse | Technology, Creativity & Engineering Group",
+  title: "ADXverse | Building Businesses. Creating Technology. Scaling Innovation.",
   description:
-    "ADXverse brings technology, creativity and engineering together to build intelligent systems, digital experiences and real-world business solutions.",
+    "ADXverse is a technology, creativity and engineering group solving real commercial problems across five connected divisions: ADX AI, ADX Growth, ADX Digital, ADX Nexus and ADX Studios.",
   path: "/",
 });
 
-const APPROACH_PILLARS = [
+const OPERATING_STAGES = [
   {
-    icon: Compass,
-    title: "Discovery Before Execution",
+    step: "01",
+    label: "Services",
+    title: "Immediate Commercial Value",
     description:
-      "Every engagement begins by clarifying the real operational, brand or physical requirement—avoiding unnecessary complexity.",
+      "Delivering real client work across AI automation, growth, software, physical signage and spatial design—creating cash flow and operational insight.",
+  },
+  {
+    step: "02",
+    label: "Repeatable Solutions",
+    title: "Standardised Execution Systems",
+    description:
+      "Recurring bottlenecks across MSMEs and corporate engagements reveal patterns that can be solved faster, more reliably and with tighter quality control.",
+  },
+  {
+    step: "03",
+    label: "Proprietary Products",
+    title: "Software & IP Creation",
+    description:
+      "Validated internal workflows evolve into proprietary software initiatives—such as ADX OS—designed around genuine operating conditions.",
+  },
+  {
+    step: "04",
+    label: "Scalable Platforms",
+    title: "Industry-Wide Infrastructure",
+    description:
+      "Long-term ambition: proven products connect into shared infrastructure capable of serving entire sectors beyond Kolkata and Eastern India.",
+  },
+];
+
+const TECH_PILLARS = [
+  {
+    icon: Cpu,
+    title: "Practical AI & ADX OS Initiative",
+    description:
+      "Our proprietary software work starts from real internal and client workflows—prioritising reliability, auditability and grounded retrieval over hype.",
   },
   {
     icon: Layers3,
-    title: "Connected Multi-Division Model",
+    title: "Shared Engineering Standards",
     description:
-      "Engage one specialist division or coordinate multiple ADXverse capabilities around a single agreed scope and handover.",
+      "TypeScript architectures, server-side validation, structured data hygiene and security-first API contracts strengthen every division’s output.",
+  },
+  {
+    icon: Repeat,
+    title: "Digital-to-Physical Continuity",
+    description:
+      "Brand identity, web platforms, architectural drawings and fabricated installations align under one group standard rather than fragmented vendors.",
   },
   {
     icon: ShieldCheck,
-    title: "Verified Facts & Accountability",
+    title: "Evidence Over Exaggeration",
     description:
-      "Scope, pricing factors, material specs, site coverage and timelines are confirmed honestly prior to commitment.",
+      "No invented client rosters, fake statistics or generic promises. Scope, material specs, costs and timelines are verified before commitment.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="bg-[#08090B]">
-      {/* Monumental Architectural Hero + Integrated 5-Division Glass Deck */}
+    <div>
+      {/* 01 · DARK CINEMATIC HERO + 3D ORBITAL OVERLAY + 5-DIVISION DECK */}
       <HeroSection />
 
-      {/* What ADXverse Does */}
+      {/* 02 · ARCHITECTURAL WHITE — Brand Positioning & Operating Model */}
       <section
-        id="ecosystem-overview"
-        className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+        id="ecosystem-narrative"
+        className="arch-grid-light relative bg-white text-[#141518]"
       >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#E7C96D]">
-              The Group
-            </p>
-            <h2 className="text-hero-gradient mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] sm:text-4xl lg:text-[2.9rem]">
-              Five divisions built to work independently or as one connected group.
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-base leading-[1.72] text-[#B8BEC9]">
-              ADXverse connects intelligent automation, brand growth, custom
-              software, physical fabrication and spatial design. Businesses,
-              corporate clients, institutions and MSMEs can partner with a single
-              division or coordinate broader programmes across Kolkata, Eastern
-              India and India.
-            </p>
-          </div>
-        </div>
-
-        {/* Equal-priority Division Matrix */}
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {DIVISIONS.map((division) => (
-            <Link
-              key={division.slug}
-              href={`/businesses/${division.slug}`}
-              className="surface-panel group flex flex-col justify-between rounded-xl p-6 transition-all hover:border-[#D4AF37]/55 sm:p-7"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03]">
-                    <DivisionIcon iconKey={division.iconKey} className="h-5 w-5 text-[#E7C96D]" />
-                  </span>
-                  <span className="font-display text-xs tracking-[0.2em] text-[#646B78]">
-                    {division.index}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-xl font-medium text-white">
-                  {division.name}
-                </h3>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#E7C96D]">
-                  {division.shortTagline}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#939AA6]">
-                  {division.directAnswer}
-                </p>
-              </div>
-              <div className="mt-6 flex items-center gap-2 text-xs font-medium text-[#D4D8E0] group-hover:text-[#E7C96D]">
-                <span>Explore {division.name}</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                  aria-hidden
-                />
-              </div>
-            </Link>
-          ))}
-
-          {/* Group Synergy Card */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#19160E] via-[#111318] to-[#0B0D11] p-6 sm:p-7">
-            <div>
-              <p className="font-display text-xs uppercase tracking-[0.2em] text-[#E7C96D]">
-                Multi-Division Projects
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <ScrollReveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#8A6B13]">
+                Who ADXverse Is
               </p>
-              <h3 className="mt-4 text-xl font-light text-white">
-                Need digital systems and physical brand execution together?
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#B8BEC9]">
-                Share your objective once. ADXverse identifies which divisions
-                belong in scope—with clear deliverables and responsibilities
-                agreed before execution.
-              </p>
+              <h2 className="mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-[#141518] sm:text-4xl lg:text-[2.95rem]">
+                A multidisciplinary group engineered around real commercial
+                problems—not isolated agency silos.
+              </h2>
             </div>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex w-fit items-center gap-2 rounded-[4px] bg-[#F5F6F8] px-5 py-2.5 text-xs font-semibold text-[#08090B] hover:bg-white"
-            >
-              <span>Discuss a Project</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
-          </div>
-        </div>
-      </section>
+            <div className="lg:col-span-5">
+              <p className="text-[15.5px] leading-[1.75] text-[#4B5059]">
+                ADXverse is not simply an AI agency, a marketing agency, a
+                software studio or a signage fabricator. It is a structured
+                business ecosystem beginning with Indian MSMEs in Kolkata and
+                Eastern India—built to solve operational friction today while
+                developing repeatable systems and proprietary technology for
+                scale.
+              </p>
+              <Link
+                href="/about"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#141518] underline decoration-[#D4AF37] decoration-2 underline-offset-4 transition-colors hover:text-[#8A6B13]"
+              >
+                <span>Read the ADXverse story &amp; model</span>
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </ScrollReveal>
 
-      {/* Approach */}
-      <section className="border-y border-white/10 bg-[#0B0D11]">
-        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-3">
-            {APPROACH_PILLARS.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="space-y-4">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#E7C96D]">
-                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
-                </span>
-                <h2 className="text-xl font-medium text-white">{title}</h2>
-                <p className="text-sm leading-relaxed text-[#939AA6]">
-                  {description}
-                </p>
-              </div>
+          <div className="editorial-rule-light my-12" />
+
+          {/* Four-Stage Progression Model */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {OPERATING_STAGES.map((stage, i) => (
+              <ScrollReveal key={stage.step} delay={i * 0.06}>
+                <article className="flex h-full flex-col justify-between border-t-2 border-[#141518]/12 pt-5 transition-colors hover:border-[#D4AF37]">
+                  <div>
+                    <div className="flex items-center justify-between font-display text-[11px] uppercase tracking-[0.2em]">
+                      <span className="text-[#8A6B13]">{stage.step}</span>
+                      <span className="text-[#666C77]">{stage.label}</span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-medium text-[#141518]">
+                      {stage.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-[1.68] text-[#4B5059]">
+                      {stage.description}
+                    </p>
+                  </div>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Industries & Delivery Blueprints */}
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="font-display text-xs uppercase tracking-[0.22em] text-[#E7C96D]">
-              Industries We Serve
-            </p>
-            <h2 className="mt-3 text-3xl font-light text-white">
-              Structured around real buyer sectors
-            </h2>
-            <div className="mt-6 space-y-3">
-              {INDUSTRIES.slice(0, 4).map((ind) => (
-                <div
-                  key={ind.id}
-                  className="surface-panel rounded-lg px-5 py-4"
-                >
-                  <h3 className="text-sm font-medium text-white">{ind.name}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#939AA6]">
-                    {ind.summary}
-                  </p>
-                </div>
-              ))}
+      {/* 03 · DEEP CHARCOAL — Interactive 3D Architectural Ecosystem Explorer */}
+      <EcosystemExplorer />
+
+      {/* 04 · WARM ALABASTER — Five Equal-Priority Divisions Editorial Matrix */}
+      <section className="bg-[#F4F3EF] text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#8A6B13]">
+                Five Core Divisions
+              </p>
+              <h2 className="mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-[#141518] sm:text-4xl lg:text-[2.85rem]">
+                Equal authority. Clear accountability. Distinct craft.
+              </h2>
             </div>
             <Link
-              href="/industries"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-[#E7C96D] hover:text-white"
+              href="/businesses"
+              className="inline-flex items-center gap-2 rounded-[4px] border border-[#141518]/20 bg-white px-5 py-2.5 text-xs font-semibold text-[#141518] transition-colors hover:border-[#8A6B13] hover:text-[#8A6B13]"
             >
-              <span>Explore all industries</span>
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <span>Compare all divisions</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-7">
-            <p className="font-display text-xs uppercase tracking-[0.22em] text-[#E7C96D]">
-              Projects &amp; Delivery Blueprints
-            </p>
-            <h2 className="mt-3 text-3xl font-light text-white">
-              How each division executes work
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#939AA6]">
-              Approved client case studies are published only with formal
-              permission. Below are our active delivery frameworks across all
-              five divisions.
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {CAPABILITY_BLUEPRINTS.slice(0, 4).map((bp) => (
-                <article key={bp.id} className="surface-panel rounded-lg p-5">
-                  <p className="font-display text-[10.5px] uppercase tracking-[0.18em] text-[#E7C96D]">
-                    {bp.divisionLabel}
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {DIVISIONS.map((division, idx) => (
+              <ScrollReveal key={division.slug} delay={idx * 0.05}>
+                <Link
+                  href={`/businesses/${division.slug}`}
+                  className="surface-light group flex h-full flex-col justify-between rounded-xl p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#141518]/10 bg-[#F4F3EF]">
+                        <DivisionIcon
+                          iconKey={division.iconKey}
+                          className="h-5 w-5 text-[#8A6B13]"
+                        />
+                      </span>
+                      <span className="font-display text-xs tracking-[0.2em] text-[#666C77]">
+                        {division.index}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 text-xl font-medium text-[#141518]">
+                      {division.name}
+                    </h3>
+                    <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#8A6B13]">
+                      {division.shortTagline}
+                    </p>
+                    <p className="mt-3 text-sm leading-[1.68] text-[#4B5059]">
+                      {division.directAnswer}
+                    </p>
+                    <ul className="mt-5 space-y-1.5 border-t border-[#141518]/8 pt-4 text-xs text-[#4B5059]">
+                      {division.subservices.map((sub) => (
+                        <li key={sub.slug} className="flex items-center gap-2">
+                          <span className="h-1 w-1 shrink-0 rounded-full bg-[#8A6B13]" />
+                          <span>{sub.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-[#141518] group-hover:text-[#8A6B13]">
+                    <span>Discover {division.name}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                      aria-hidden
+                    />
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+
+            {/* Coordinated Multi-Division Programme Card */}
+            <ScrollReveal delay={0.28}>
+              <div className="flex h-full flex-col justify-between rounded-xl bg-[#0D0D0D] p-7 text-white">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#E7C96D]">
+                      <Target className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+                    </span>
+                    <span className="font-display text-xs tracking-[0.2em] text-[#989EA8]">
+                      GROUP
+                    </span>
+                  </div>
+                  <p className="mt-6 font-display text-[11px] uppercase tracking-[0.2em] text-[#E7C96D]">
+                    Multi-Division Coordination
                   </p>
-                  <h3 className="mt-2 text-base font-medium text-white">
-                    {bp.title}
+                  <h3 className="mt-2 text-xl font-light text-white">
+                    Need software, brand strategy and physical execution together?
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#939AA6]">
-                    {bp.summary}
+                  <p className="mt-3 text-sm leading-[1.68] text-[#B8BEC9]">
+                    Share the commercial objective once. We map which divisions
+                    belong in scope—with clear deliverables, commercial terms
+                    and single-point accountability agreed before build begins.
                   </p>
-                </article>
+                </div>
+                <Link
+                  href="/contact"
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-[4px] bg-white px-5 py-2.5 text-xs font-semibold text-[#0D0D0D] transition-colors hover:bg-[#E7C96D]"
+                >
+                  <span>Build With ADXverse</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · GRAPHITE — Technology, Innovation & Shared Systems */}
+      <section className="relative bg-[#0D0D0D] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <ScrollReveal className="lg:col-span-5">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#E7C96D]">
+                Technology &amp; Innovation
+              </p>
+              <h2 className="text-hero-gradient mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] sm:text-4xl">
+                Built on discipline, not hype.
+              </h2>
+              <p className="mt-5 text-[15px] leading-[1.72] text-[#B8BEC9]">
+                Shared infrastructure allows independent divisions to execute at
+                a higher engineering and creative baseline. As engagements
+                reveal recurring operational patterns, we codify them into
+                reusable systems and proprietary initiatives like ADX OS.
+              </p>
+              <div className="editorial-rule-dark my-8" />
+              <p className="text-xs leading-relaxed text-[#989EA8]">
+                Note on future opportunities: exploratory concepts such as ADX
+                Commerce, ADX Ventures and ADX Agri remain long-term strategic
+                options and are{" "}
+                <strong className="font-medium text-[#D4D8E0]">
+                  not currently operating divisions
+                </strong>
+                .
+              </p>
+            </ScrollReveal>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+              {TECH_PILLARS.map(({ icon: Icon, title, description }, idx) => (
+                <ScrollReveal key={title} delay={idx * 0.06}>
+                  <article className="surface-panel h-full rounded-xl p-6 sm:p-7">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#E7C96D]">
+                      <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+                    </span>
+                    <h3 className="mt-5 text-lg font-medium text-white">
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-[1.68] text-[#989EA8]">
+                      {description}
+                    </p>
+                  </article>
+                </ScrollReveal>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 06 · ARCHITECTURAL WHITE — Selected Delivery Blueprints (Projects) */}
+      <section className="bg-white text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#8A6B13]">
+                Projects &amp; Delivery Blueprints
+              </p>
+              <h2 className="mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-[#141518] sm:text-4xl">
+                Transparent execution frameworks ready for verified case studies.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#4B5059]">
+                Client names, project photography and measured outcomes are
+                published strictly with formal permission. Inspect our active
+                delivery architectures across every division.
+              </p>
             </div>
             <Link
               href="/projects"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm text-[#E7C96D] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-[#0D0D0D] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#8A6B13]"
             >
-              <span>View all delivery blueprints</span>
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <span>View all blueprints</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
-          </div>
-        </div>
-      </section>
+          </ScrollReveal>
 
-      {/* Insights preview */}
-      <section className="border-t border-white/10 bg-[#0B0D11]">
-        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-display text-xs uppercase tracking-[0.22em] text-[#E7C96D]">
-                Insights &amp; Expertise
-              </p>
-              <h2 className="mt-3 text-3xl font-light text-white">
-                Direct answers to common buyer questions
-              </h2>
-            </div>
-            <Link href="/insights" className="text-sm text-[#E7C96D] hover:text-white">
-              View all insights →
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {INSIGHTS.slice(0, 3).map((article) => (
-              <article key={article.slug} className="surface-panel rounded-xl p-6">
-                <p className="font-display text-[10.5px] uppercase tracking-[0.18em] text-[#E7C96D]">
-                  {article.divisionLabel}
-                </p>
-                <h3 className="mt-2.5 text-lg font-medium text-white">
-                  {article.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#939AA6]">
-                  {article.directAnswer}
-                </p>
-              </article>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {CAPABILITY_BLUEPRINTS.map((bp, i) => (
+              <ScrollReveal key={bp.id} delay={i * 0.05}>
+                <Link
+                  href={`/projects/${bp.slug}`}
+                  className="surface-light group flex h-full flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-display text-[10.5px] uppercase tracking-[0.18em]">
+                      <span className="text-[#8A6B13]">{bp.divisionLabel}</span>
+                      <span className="text-[#666C77]">{bp.industryLabel}</span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-medium text-[#141518] group-hover:text-[#8A6B13]">
+                      {bp.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-[1.65] text-[#4B5059]">
+                      {bp.summary}
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#141518]/8 pt-4 text-xs">
+                    <span className="text-[#666C77]">Delivery Blueprint</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#141518] group-hover:text-[#8A6B13]">
+                      <span>Inspect</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Verified Entity Profile + FAQs */}
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="surface-panel rounded-xl p-7">
-              <p className="font-display text-xs uppercase tracking-[0.2em] text-[#E7C96D]">
-                Verified Entity Profile
+      {/* 07 · BRUSHED SILVER MIST — Industries Served */}
+      <section className="border-y border-[#141518]/10 bg-[#ECEEF1] text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+          <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#8A6B13]">
+                Industries Served
               </p>
-              <h2 className="mt-3 text-2xl font-light text-white">
-                ADXverse at a glance
+              <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141518] sm:text-4xl">
+                Built around real sector requirements
               </h2>
-              <dl className="mt-6 space-y-3 text-sm">
-                <div className="flex flex-col border-b border-white/10 pb-2.5">
-                  <dt className="text-xs text-[#7D8593]">Group Name</dt>
-                  <dd className="text-white">{ADXVERSE.name}</dd>
-                </div>
-                <div className="flex flex-col border-b border-white/10 pb-2.5">
-                  <dt className="text-xs text-[#7D8593]">Positioning</dt>
-                  <dd className="text-white">{ADXVERSE.tagline}</dd>
-                </div>
-                <div className="flex flex-col border-b border-white/10 pb-2.5">
-                  <dt className="text-xs text-[#7D8593]">Address</dt>
-                  <dd className="text-white">{ADXVERSE.contact.address.full}</dd>
-                </div>
-                <div className="flex flex-col border-b border-white/10 pb-2.5">
-                  <dt className="text-xs text-[#7D8593]">Phone &amp; WhatsApp</dt>
-                  <dd className="text-white">{ADXVERSE.contact.phoneDisplay}</dd>
-                </div>
-                <div className="flex flex-col">
-                  <dt className="text-xs text-[#7D8593]">Official Email</dt>
-                  <dd className="text-white">{ADXVERSE.contact.publicEmail}</dd>
-                </div>
-              </dl>
             </div>
+            <Link
+              href="/industries"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141518] hover:text-[#8A6B13]"
+            >
+              <span>Explore all eight sectors</span>
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </ScrollReveal>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {INDUSTRIES.map((ind) => (
+              <Link
+                key={ind.slug}
+                href={`/industries/${ind.slug}`}
+                className="group flex flex-col justify-between rounded-xl border border-[#141518]/10 bg-white/85 p-5 transition-all hover:border-[#8A6B13]/50 hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <h3 className="text-base font-medium text-[#141518] group-hover:text-[#8A6B13]">
+                    {ind.shortName}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#4B5059]">
+                    {ind.summary}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-1.5 text-xs font-medium text-[#666C77] group-hover:text-[#141518]">
+                  <span>View sector</span>
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 08 · GRAPHITE — Why ADXverse (Core Philosophy) */}
+      <section className="bg-[#111113] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <ScrollReveal className="max-w-2xl">
+            <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#E7C96D]">
+              Why ADXverse
+            </p>
+            <h2 className="text-hero-gradient mt-4 text-3xl font-light leading-[1.12] tracking-[-0.02em] sm:text-4xl">
+              Eight operating principles that govern how we build.
+            </h2>
+          </ScrollReveal>
+
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {ADXVERSE.philosophy.map((item, idx) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between bg-[#141417] p-6 transition-colors hover:bg-[#1A1B1F]"
+              >
+                <span className="font-display text-xs tracking-[0.2em] text-[#D4AF37]">
+                  0{idx + 1}
+                </span>
+                <div className="mt-6">
+                  <h3 className="text-base font-medium text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-[1.68] text-[#989EA8]">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 09 · ARCHITECTURAL WHITE — Insights & Buyer FAQs */}
+      <section className="bg-white text-[#141518]">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-display text-xs font-medium uppercase tracking-[0.24em] text-[#8A6B13]">
+                Insights &amp; Knowledge
+              </p>
+              <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141518]">
+                Direct answers across all five divisions
+              </h2>
+            </div>
+            <Link
+              href="/insights"
+              className="text-sm font-semibold text-[#141518] underline decoration-[#D4AF37] decoration-2 underline-offset-4 hover:text-[#8A6B13]"
+            >
+              Read all insights →
+            </Link>
           </div>
 
-          <div className="lg:col-span-7">
-            <p className="font-display text-xs uppercase tracking-[0.22em] text-[#E7C96D]">
-              Frequently Asked Questions
-            </p>
-            <div className="mt-5 space-y-3">
-              {HOMEPAGE_FAQS.map((faq) => (
-                <article key={faq.question} className="surface-panel rounded-xl p-5 sm:p-6">
-                  <h3 className="text-base font-medium text-white">
-                    {faq.question}
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {INSIGHTS.slice(0, 3).map((article) => (
+              <Link
+                key={article.slug}
+                href={`/insights/${article.slug}`}
+                className="surface-light group flex flex-col justify-between rounded-xl p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between font-display text-[10.5px] uppercase tracking-[0.18em]">
+                    <span className="text-[#8A6B13]">{article.divisionLabel}</span>
+                    <span className="text-[#666C77]">{article.readTime}</span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-medium text-[#141518] group-hover:text-[#8A6B13]">
+                    {article.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#939AA6]">
-                    {faq.answer}
+                  <p className="mt-3 text-sm leading-[1.65] text-[#4B5059]">
+                    {article.directAnswer}
                   </p>
-                </article>
-              ))}
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#141518] group-hover:text-[#8A6B13]">
+                  <span>Read article</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="editorial-rule-light my-16" />
+
+          {/* Verified Entity Snapshot + Accessible FAQ Accordion */}
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border border-[#141518]/10 bg-[#F4F3EF] p-7">
+                <p className="font-display text-xs uppercase tracking-[0.2em] text-[#8A6B13]">
+                  Verified Entity Profile
+                </p>
+                <h2 className="mt-3 text-2xl font-light text-[#141518]">
+                  ADXverse at a glance
+                </h2>
+                <dl className="mt-6 space-y-3 text-sm">
+                  <div className="flex flex-col border-b border-[#141518]/10 pb-2.5">
+                    <dt className="text-xs text-[#666C77]">Group Name</dt>
+                    <dd className="font-medium text-[#141518]">{ADXVERSE.name}</dd>
+                  </div>
+                  <div className="flex flex-col border-b border-[#141518]/10 pb-2.5">
+                    <dt className="text-xs text-[#666C77]">Tagline</dt>
+                    <dd className="text-[#141518]">{ADXVERSE.tagline}</dd>
+                  </div>
+                  <div className="flex flex-col border-b border-[#141518]/10 pb-2.5">
+                    <dt className="text-xs text-[#666C77]">Address</dt>
+                    <dd className="text-[#141518]">{ADXVERSE.contact.address.full}</dd>
+                  </div>
+                  <div className="flex flex-col border-b border-[#141518]/10 pb-2.5">
+                    <dt className="text-xs text-[#666C77]">Phone &amp; WhatsApp</dt>
+                    <dd className="text-[#141518]">{ADXVERSE.contact.phoneDisplay}</dd>
+                  </div>
+                  <div className="flex flex-col">
+                    <dt className="text-xs text-[#666C77]">Official Email</dt>
+                    <dd className="text-[#141518]">{ADXVERSE.contact.publicEmail}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <p className="font-display text-xs uppercase tracking-[0.22em] text-[#8A6B13]">
+                Frequently Asked Questions
+              </p>
+              <div className="mt-5 divide-y divide-[#141518]/10 rounded-xl border border-[#141518]/10 bg-white">
+                {HOMEPAGE_FAQS.map((faq) => (
+                  <details key={faq.question} className="group p-5 sm:p-6">
+                    <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-medium text-[#141518]">
+                      <span>{faq.question}</span>
+                      <Plus
+                        className="faq-plus h-4 w-4 shrink-0 text-[#8A6B13] transition-transform duration-200"
+                        aria-hidden
+                      />
+                    </summary>
+                    <p className="mt-3 text-sm leading-[1.7] text-[#4B5059]">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ADX Bot & Contact Band */}
-      <section className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 lg:px-12">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-r from-[#14120C] via-[#111318] to-[#0B0D11] p-8 sm:p-12 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#E7C96D]">
-              <Bot className="h-4 w-4" aria-hidden />
-              <span>Ready to start a conversation?</span>
+      {/* 10 · GRAPHITE — Final Conversion Band */}
+      <section className="bg-[#0D0D0D] text-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-r from-[#18150D] via-[#131417] to-[#0E0F12] p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#E7C96D]">
+                <Bot className="h-4 w-4" aria-hidden />
+                <span>Start a Conversation</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-light text-white sm:text-4xl">
+                Ready to solve a commercial or technical problem with ADXverse?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#B8BEC9]">
+                Reach our team on {ADXVERSE.contact.phoneDisplay} (call or
+                WhatsApp), email {ADXVERSE.contact.publicEmail}, or submit your
+                project brief to connect with the right division.
+              </p>
             </div>
-            <h2 className="mt-3 text-3xl font-light text-white sm:text-4xl">
-              Speak with ADXverse or explore through ADX Bot.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#B8BEC9]">
-              Reach our team directly on {ADXVERSE.contact.phoneDisplay} (call
-              or WhatsApp), write to {ADXVERSE.contact.publicEmail}, or use our
-              enquiry form to route your requirement to the right division.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-[4px] bg-[#F5F6F8] px-6 py-3.5 text-sm font-semibold text-[#08090B] hover:bg-white"
-            >
-              <span>Discuss a Project</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <a
-              href={ADXVERSE.contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 px-6 py-3.5 text-sm font-medium text-white hover:border-[#D4AF37]/75"
-            >
-              <span>WhatsApp Us</span>
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-white px-6 py-3.5 text-sm font-semibold text-[#0D0D0D] transition-colors hover:bg-[#E7C96D]"
+              >
+                <span>Discuss Your Project</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a
+                href={ADXVERSE.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-[#D4AF37]/75 hover:text-[#E7C96D]"
+              >
+                <span>WhatsApp Us</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

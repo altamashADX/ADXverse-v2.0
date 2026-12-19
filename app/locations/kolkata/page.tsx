@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { localBusinessSchema } from "@/lib/schema/jsonld";
 import { DIVISIONS } from "@/content/divisions";
 import { ADXVERSE } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -14,7 +16,8 @@ export const metadata = buildMetadata({
 
 export default function KolkataLocationPage() {
   return (
-    <div className="bg-[#08090B] pt-24 pb-24 sm:pt-28">
+    <div className="bg-[#0D0D0D] pt-24 pb-24 sm:pt-28">
+      <JsonLd data={localBusinessSchema()} />
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Breadcrumbs
           items={[

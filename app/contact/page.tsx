@@ -1,6 +1,8 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { contactPageSchema } from "@/lib/schema/jsonld";
 import { ADXVERSE } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -20,7 +22,8 @@ export default async function ContactPage({
   const defaultDivision = params.division || "multi-division";
 
   return (
-    <div className="bg-[#08090B] pt-24 pb-24 sm:pt-28">
+    <div className="bg-[#0D0D0D] pt-24 pb-24 sm:pt-28">
+      <JsonLd data={contactPageSchema()} />
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Breadcrumbs
           items={[

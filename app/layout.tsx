@@ -24,7 +24,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#08090B",
+  themeColor: "#0D0D0D",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ADXverse | Technology, Creativity & Engineering Group",
+    default: "ADXverse | Building Businesses. Creating Technology. Scaling Innovation.",
     template: "%s",
   },
   description: ADXVERSE.description,
@@ -56,10 +56,12 @@ export default function RootLayout({
       lang="en-IN"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="min-h-screen bg-[#08090B] font-sans text-[#F4F5F7] antialiased selection:bg-[#D4AF37]/30 selection:text-white">
+      <body className="min-h-screen bg-[#0D0D0D] font-sans text-[#F4F5F7] antialiased selection:bg-[#D4AF37]/30 selection:text-white">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main id="main-content" className="min-h-screen">
+          {children}
+        </main>
         <Footer />
         <AdxBotWidget />
         <AnalyticsScripts />
