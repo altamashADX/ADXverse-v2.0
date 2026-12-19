@@ -17,3 +17,5 @@ next-env.d.ts
 
 # runtime data
 .runtime/
+.vinext/
+.cloudflare/
