@@ -38,6 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     })),
     { path: "/locations/kolkata", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/commercial-signage-kolkata", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/ai-automation-kolkata", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/tools/signage-area-estimator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.85, changeFrequency: "monthly" },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   ];

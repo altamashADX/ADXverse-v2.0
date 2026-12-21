@@ -8,6 +8,9 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ADXVERSE.organizationId,
     name: ADXVERSE.name,
+    alternateName: ["ADXverse Group", "ADXverse Kolkata"],
+    disambiguatingDescription:
+      "ADXverse (ADXverse Group, Kolkata, India) is a multidisciplinary technology, creativity and engineering group operating five equal divisions: ADX AI, ADX Growth, ADX Digital, ADX Nexus and ADX Studios. Distinct from dictionary terms or unrelated companies.",
     url: `${SITE_URL}/`,
     description:
       "A technology, creativity and engineering group operating through five business divisions.",

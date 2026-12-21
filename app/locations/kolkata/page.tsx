@@ -132,6 +132,35 @@ export default function KolkataLocationPage() {
                 </Link>
               ))}
             </div>
+
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <h2 className="text-lg font-medium text-white">
+                Focused Kolkata capability guides &amp; tools
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <Link
+                  href="/commercial-signage-kolkata"
+                  className="surface-panel rounded-lg p-4 transition-colors hover:border-[#D4AF37]/50"
+                >
+                  <p className="text-sm font-medium text-white">Signage &amp; ACP Kolkata</p>
+                  <p className="mt-1 text-xs text-[#939AA6]">Materials, KMC checklist &amp; survey</p>
+                </Link>
+                <Link
+                  href="/ai-automation-kolkata"
+                  className="surface-panel rounded-lg p-4 transition-colors hover:border-[#D4AF37]/50"
+                >
+                  <p className="text-sm font-medium text-white">AI Automation Kolkata</p>
+                  <p className="mt-1 text-xs text-[#939AA6]">MSME workflow &amp; RFQ teardown</p>
+                </Link>
+                <Link
+                  href="/tools/signage-area-estimator"
+                  className="surface-panel rounded-lg p-4 transition-colors hover:border-[#D4AF37]/50"
+                >
+                  <p className="text-sm font-medium text-[#E7C96D]">ACP Area Estimator</p>
+                  <p className="mt-1 text-xs text-[#939AA6]">Free sq ft &amp; 8×4 sheet tool</p>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </div>

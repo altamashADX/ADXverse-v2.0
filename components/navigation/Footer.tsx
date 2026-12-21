@@ -130,6 +130,21 @@ export function Footer() {
                   Kolkata Presence
                 </Link>
               </li>
+              <li>
+                <Link href="/commercial-signage-kolkata" className="transition-colors hover:text-white">
+                  Signage &amp; ACP Kolkata
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-automation-kolkata" className="transition-colors hover:text-white">
+                  AI Automation Kolkata
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/signage-area-estimator" className="transition-colors hover:text-white">
+                  ACP Area Estimator
+                </Link>
+              </li>
             </ul>
           </div>
 

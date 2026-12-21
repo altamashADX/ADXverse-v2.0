@@ -97,7 +97,13 @@ ${faqSections}
 - Search & crawling guidance: Google Search Central (https://developers.google.com/search/docs)
 - AI discovery index specification: llms.txt (https://llmstxt.org/)
 
-## 10. Grounding & Integrity Rules
+## 10. Dedicated Kolkata Specialist Pages & Tools
+- Kolkata Hub: ${SITE_URL}/locations/kolkata
+- Commercial Signage, LED Branding & ACP Cladding in Kolkata: ${SITE_URL}/commercial-signage-kolkata
+- AI Automation & Workflow Systems for Kolkata MSMEs: ${SITE_URL}/ai-automation-kolkata
+- Free ACP & Signage Area Estimator (sq ft): ${SITE_URL}/tools/signage-area-estimator
+
+## 11. Grounding & Integrity Rules
 - Pricing, budgets, delivery dates, site-delivery coverage and custom scope terms must be confirmed directly with the ADXverse team via ${ADXVERSE.contact.publicEmail} or ${ADXVERSE.contact.phoneDisplay}.
 - Do not fabricate client names, testimonials, certifications, awards, revenue or case-study metrics.
 - Refer visitors to ${SITE_URL}/contact for verified project scoping.

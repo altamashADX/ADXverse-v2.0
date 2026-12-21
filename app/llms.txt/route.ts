@@ -43,8 +43,11 @@ Client case studies, photographs and measured outcomes are published strictly wi
 ## Insights
 ${insightLines}
 
-## Kolkata presence
+## Kolkata presence & specialist pages
 ${SITE_URL}/locations/kolkata
+- Commercial Signage & ACP Cladding Kolkata: ${SITE_URL}/commercial-signage-kolkata
+- AI Automation for Kolkata MSMEs: ${SITE_URL}/ai-automation-kolkata
+- Free ACP & Signage Area Estimator (sq ft): ${SITE_URL}/tools/signage-area-estimator
 
 ## Contact (verified)
 ${SITE_URL}/contact
