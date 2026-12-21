@@ -5,6 +5,7 @@ import { DivisionStage } from "@/components/sections/DivisionStage";
 import { SolutionConfigurator } from "@/components/sections/SolutionConfigurator";
 import { SystemComparison } from "@/components/sections/SystemComparison";
 import { BlueprintLedger } from "@/components/sections/BlueprintLedger";
+import { FeaturedPartner } from "@/components/sections/FeaturedPartner";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { INDUSTRIES } from "@/content/industries";
 import { INSIGHTS } from "@/content/insights";
@@ -264,6 +265,9 @@ export default function HomePage() {
 
       {/* 06 · OBSIDIAN — SWISS EXECUTION / BLUEPRINT LEDGER */}
       <BlueprintLedger />
+
+      {/* 06B · VERIFIED LIVE PARTNER SHOWCASE (RECIPROCAL LINK) */}
+      <FeaturedPartner compact />
 
       {/* 07 · STICKY SPLIT-SCROLL — EIGHT OPERATING STANDARDS */}
       <section className="bg-[#070708] text-[#F2EFE9]">

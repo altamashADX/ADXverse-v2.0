@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CAPABILITY_BLUEPRINTS } from "@/content/projects";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ProjectsFilterGrid } from "@/components/projects/ProjectsFilterGrid";
+import { FeaturedPartner } from "@/components/sections/FeaturedPartner";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
@@ -48,9 +49,45 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <FeaturedPartner />
+
       <section className="bg-[#F4F3EF] text-[#141518]">
         <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
           <ProjectsFilterGrid blueprints={CAPABILITY_BLUEPRINTS} />
+
+          <details className="mt-16 rounded-xl border border-[#0A0A0C]/12 bg-white p-6">
+            <summary className="cursor-pointer font-display text-base font-medium text-[#0A0A0C]">
+              Client website attribution snippets (for live ADXverse deployments)
+            </summary>
+            <p className="mt-3 max-w-2xl text-xs leading-[1.68] text-[#464A52]">
+              Clients running websites or software built by ADXverse may include
+              any varied footer credit below for clean, transparent engineering
+              attribution:
+            </p>
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
+              {[
+                {
+                  label: "Group credit",
+                  code: '<a href="https://adxverse.com/" rel="noopener">Engineered by ADXverse</a>',
+                },
+                {
+                  label: "Digital division",
+                  code: '<a href="https://adxverse.com/businesses/adx-digital" rel="noopener">Built by ADXverse Digital</a>',
+                },
+                {
+                  label: "Kolkata brand cue",
+                  code: '<a href="https://adxverse.com/locations/kolkata" rel="noopener">Digital architecture by ADXverse Kolkata</a>',
+                },
+              ].map((snip) => (
+                <div key={snip.label} className="rounded-lg border border-[#0A0A0C]/10 bg-[#FAF9F6] p-3.5">
+                  <p className="text-[11px] font-medium text-[#7D6110]">{snip.label}</p>
+                  <code className="mt-2 block break-all text-[11px] text-[#0A0A0C]">
+                    {snip.code}
+                  </code>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
     </div>

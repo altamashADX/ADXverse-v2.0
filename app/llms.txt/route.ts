@@ -36,9 +36,10 @@ ${divisionLines}
 ## Industries served
 ${industryLines}
 
-## Projects & delivery blueprints
+## Projects, verified partner & delivery blueprints
 ${SITE_URL}/projects
-Client case studies, photographs and measured outcomes are published strictly with verified client permission.
+- Featured live partner deployment: AD Graphics & Company (https://www.adgraphicscompany.com/) — signage, ACP fabrication, CNC jali cutting & commercial interiors studio in Kolkata, web flagship & ADX OS workspace engineered by ADXverse.
+Client quotes and measured outcomes are published strictly with verified client permission.
 
 ## Insights
 ${insightLines}

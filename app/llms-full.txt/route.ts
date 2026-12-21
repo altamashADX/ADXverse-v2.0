@@ -80,8 +80,10 @@ ${divisionSections}
 ## 5. Eight Industries Served
 ${industrySections}
 
-## 6. Five Published Delivery Blueprints
-Client names, site photography and measured outcomes are published strictly with verified client permission. These records document active engineering and creative architectures:
+## 6. Verified Live Partner Deployment & Five Delivery Blueprints
+- **Featured live partner — AD Graphics & Company** (https://www.adgraphicscompany.com/): Kolkata signage, ACP fabrication, CNC jali cutting and commercial interiors studio (47B Muzaffar Ahmed Street & 8A Ripon Street, Kolkata 700016). Web flagship on Cloudflare Workers, local service architecture, D1 enquiry backend, llms.txt discovery and integrated ADX OS workspace engineered by ADXverse. Client quotes publish only after signed written approval.
+
+Client names, site photography and measured outcomes are published strictly with verified client permission. These blueprint records document active engineering and creative architectures:
 ${blueprintSections}
 
 ## 7. Published Insights & Guides
