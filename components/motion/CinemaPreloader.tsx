@@ -42,33 +42,12 @@ export function CinemaPreloader() {
 
     let cancel: (() => void) | undefined;
 
-    // Allow manual replay anytime from footer or console
+    // Opt-in replay only — never block initial paint or mobile LCP on first visit.
     const handleReplay = () => {
       if (cancel) cancel();
       cancel = runSequence();
     };
     window.addEventListener("adxverse:replay-intro", handleReplay);
-
-    let firstRun = false;
-    try {
-      if (sessionStorage.getItem("adxverse_intro_v3") !== "1") {
-        sessionStorage.setItem("adxverse_intro_v3", "1");
-        firstRun = true;
-      }
-    } catch {
-      firstRun = false;
-    }
-
-    if (firstRun) {
-      const r = window.requestAnimationFrame(() => {
-        cancel = runSequence();
-      });
-      return () => {
-        window.cancelAnimationFrame(r);
-        if (cancel) cancel();
-        window.removeEventListener("adxverse:replay-intro", handleReplay);
-      };
-    }
 
     return () => {
       if (cancel) cancel();

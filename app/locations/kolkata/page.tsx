@@ -107,13 +107,6 @@ export default function KolkataLocationPage() {
                 <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                 <span>{ADXVERSE.contact.publicEmail}</span>
               </a>
-              <a
-                href={ADXVERSE.contact.directEmailHref}
-                className="flex items-center gap-3 hover:text-[#E7C96D]"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
-                <span>{ADXVERSE.contact.directEmail}</span>
-              </a>
             </div>
           </div>
 

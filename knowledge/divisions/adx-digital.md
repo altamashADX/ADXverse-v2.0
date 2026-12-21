@@ -2,7 +2,7 @@
 id: division-adx-digital
 division: adx-digital
 category: division
-source_url: https://www.adxverse.com/businesses/adx-digital
+source_url: https://adxverse.com/businesses/adx-digital
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

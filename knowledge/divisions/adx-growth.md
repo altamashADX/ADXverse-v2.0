@@ -2,7 +2,7 @@
 id: division-adx-growth
 division: adx-growth
 category: division
-source_url: https://www.adxverse.com/businesses/adx-growth
+source_url: https://adxverse.com/businesses/adx-growth
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

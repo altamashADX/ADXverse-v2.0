@@ -2,7 +2,7 @@
 id: division-adx-studios
 division: adx-studios
 category: division
-source_url: https://www.adxverse.com/businesses/adx-studios
+source_url: https://adxverse.com/businesses/adx-studios
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

@@ -113,13 +113,9 @@ export default async function ContactPage({
                   <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
                   <span>{ADXVERSE.contact.publicEmail}</span>
                 </a>
-                <a
-                  href={ADXVERSE.contact.directEmailHref}
-                  className="flex items-center gap-3 text-[#C8CCD4] transition-colors hover:text-[#E7C96D]"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden />
-                  <span>{ADXVERSE.contact.directEmail}</span>
-                </a>
+                <p className="text-xs leading-relaxed text-[#989EA8]">
+                  Primary intake inbox for all five ADXverse divisions.
+                </p>
               </div>
             </div>
           </div>

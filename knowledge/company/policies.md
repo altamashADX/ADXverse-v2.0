@@ -2,7 +2,7 @@
 id: company-policies
 division: group
 category: policy
-source_url: https://www.adxverse.com/privacy-policy
+source_url: https://adxverse.com/privacy-policy
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

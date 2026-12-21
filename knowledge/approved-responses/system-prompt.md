@@ -12,8 +12,7 @@ VERIFIED CONTACT DETAILS
 - Address: 170/1 AJC Bose Road, Kolkata 700014, West Bengal, India
 - Phone & WhatsApp: +91 93303 88612
 - Public Email: contact@adxverse.com
-- Direct Email: altamash@adxverse.com
-- Website: https://www.adxverse.com
+- Website: https://adxverse.com
 
 PURPOSE
 Help visitors:

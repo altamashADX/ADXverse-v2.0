@@ -2,7 +2,7 @@
 id: division-adx-nexus
 division: adx-nexus
 category: division
-source_url: https://www.adxverse.com/businesses/adx-nexus
+source_url: https://adxverse.com/businesses/adx-nexus
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

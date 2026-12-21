@@ -28,8 +28,7 @@ ADXverse is a technology, creativity and engineering group operating through fiv
 VERIFIED CONTACT DETAILS
 - Address: ${ADXVERSE.contact.address.full}
 - Phone & WhatsApp: ${ADXVERSE.contact.phoneDisplay}
-- Public Email: ${ADXVERSE.contact.publicEmail}
-- Direct Email: ${ADXVERSE.contact.directEmail}
+- Official Email: ${ADXVERSE.contact.publicEmail}
 
 STRICT RULES
 1. Answer using ONLY the APPROVED CONTEXT provided below.
@@ -69,7 +68,7 @@ function buildLocalFallback(
   const lower = userQuery.toLowerCase();
 
   if (/\b(contact|phone|call|whatsapp|email|address|office|location|human|speak|talk)\b/.test(lower)) {
-    return `You can reach ADXverse directly using our verified contact details:\n\n• Address: ${ADXVERSE.contact.address.full}\n• Phone / WhatsApp: ${ADXVERSE.contact.phoneDisplay}\n• Email: ${ADXVERSE.contact.publicEmail} (or ${ADXVERSE.contact.directEmail})\n\nYou can also share your project requirement right here via "Discuss a Project" and our team will follow up.`;
+    return `You can reach ADXverse directly using our verified contact details:\n\n• Address: ${ADXVERSE.contact.address.full}\n• Phone / WhatsApp: ${ADXVERSE.contact.phoneDisplay}\n• Email: ${ADXVERSE.contact.publicEmail}\n\nYou can also share your project requirement right here via "Discuss a Project" and our team will follow up.`;
   }
 
   if (/\b(price|pricing|cost|budget|quote|quotation|rate|how much)\b/.test(lower)) {

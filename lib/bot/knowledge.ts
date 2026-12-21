@@ -44,7 +44,7 @@ function buildKnowledgeBase(): KnowledgeDoc[] {
       division: "group",
       category: "contact",
       title: "ADXverse Contact Details & Location",
-      content: `Official address: ${ADXVERSE.contact.address.full}. Telephone and WhatsApp: ${ADXVERSE.contact.phoneDisplay}. Public email: ${ADXVERSE.contact.publicEmail}. Direct email: ${ADXVERSE.contact.directEmail}. Start a project via the Contact page (/contact), call, WhatsApp, or share your requirement here in ADX Bot with explicit consent.`,
+      content: `Official address: ${ADXVERSE.contact.address.full}. Telephone and WhatsApp: ${ADXVERSE.contact.phoneDisplay}. Official email: ${ADXVERSE.contact.publicEmail}. Start a project via the Contact page (/contact), call, WhatsApp, or share your requirement here in ADX Bot with explicit consent.`,
       sourceUrl: "/contact",
       keywords: [
         "contact",

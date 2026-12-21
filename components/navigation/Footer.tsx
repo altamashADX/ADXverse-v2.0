@@ -145,10 +145,10 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={ADXVERSE.contact.directEmailHref}
+                  href={ADXVERSE.contact.publicEmailHref}
                   className="transition-colors hover:text-white"
                 >
-                  {ADXVERSE.contact.directEmail}
+                  {ADXVERSE.contact.publicEmail}
                 </a>
               </li>
               <li>

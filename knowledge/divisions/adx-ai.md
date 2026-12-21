@@ -2,7 +2,7 @@
 id: division-adx-ai
 division: adx-ai
 category: division
-source_url: https://www.adxverse.com/businesses/adx-ai
+source_url: https://adxverse.com/businesses/adx-ai
 approval_status: approved
 visibility: public
 last_reviewed: 2026-12-19

@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.adxverse.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://adxverse.com"
 ).replace(/\/+$/, "");
 
 function normalizeHttpsUrl(raw?: string): string | null {
