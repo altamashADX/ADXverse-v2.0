@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
-import { VisualShowcaseReel } from "@/components/sections/VisualShowcaseReel";
 import { DivisionStage } from "@/components/sections/DivisionStage";
 import { SolutionConfigurator } from "@/components/sections/SolutionConfigurator";
 import { SystemComparison } from "@/components/sections/SystemComparison";
@@ -152,10 +151,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 01 · ASYMMETRIC BENTO ARCHITECTURAL VISUAL REEL */}
-      <VisualShowcaseReel />
-
-      {/* 02 · INTERACTIVE CURSOR-TRACKING HOVER-PLATE DIVISION STAGE */}
+      {/* 01 · UNIFIED INTERACTIVE DIVISION STAGE WITH ARCHITECTURAL PHOTOGRAPHY */}
       <DivisionStage />
 
       {/* 03 · INTERACTIVE "WHAT ARE YOU BUILDING?" CUSTOMER CONFIGURATOR */}
@@ -188,10 +184,12 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12">
             <ScrollReveal className="lg:col-span-5">
               <p className="text-[16px] leading-[1.78] text-[#353942] sm:text-[17px]">
-                Starting with Indian MSMEs in Kolkata and Eastern India,
-                ADXverse solves commercial friction today while systematically
-                building repeatable solutions, software products and long-term
-                industry infrastructure.
+                Operating from 170/1 AJC Bose Road in Kolkata 700014, ADXverse
+                serves Indian MSMEs across 8 core sectors with 5 equal-priority
+                divisions. Every project follows a 4-stage progression from
+                Services to Systems, Products and Platforms. Research from our
+                live delivery model turns recurring operational bottlenecks into
+                repeatable tools led by our ADX OS initiative.
               </p>
               <Link
                 href="/about"
@@ -282,8 +280,11 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="mt-6 max-w-md text-sm leading-[1.75] text-[#9A9FA8]">
-                Every engagement—software, AI, growth, physical fabrication or
-                spatial design—follows identical commercial discipline.
+                Every engagement follows 8 written commercial standards across
+                100% of our work — software, AI automation, growth, physical
+                fabrication and spatial design. According to our internal QA
+                policy, 100% of scopes receive documented boundaries before work
+                begins, with 0 fabricated metrics or unverified client claims.
               </p>
               <p className="mt-8 border-l border-[#D4AF37]/50 pl-4 text-xs leading-[1.7] text-[#9A9FA8]">
                 Exploratory concepts such as ADX Commerce, ADX Ventures and ADX

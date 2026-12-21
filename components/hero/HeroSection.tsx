@@ -202,7 +202,7 @@ export function HeroSection() {
           </div>
 
           <a
-            href="#showcase"
+            href="#divisions"
             className="inline-flex items-center gap-2 text-[13px] font-light text-[#E5E7EB] transition-colors hover:text-[#E7C96D]"
           >
             <span>Explore divisions</span>

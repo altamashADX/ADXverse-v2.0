@@ -148,36 +148,37 @@ export function DivisionStage() {
                   data-cursor="ENTER"
                   className="group relative z-10 grid gap-4 py-8 sm:py-10 lg:grid-cols-12 lg:items-center lg:gap-8"
                 >
-                  {/* Mobile inline thumbnail preview */}
-                  <div className="relative mb-2 aspect-[16/9] w-full overflow-hidden rounded-md border border-white/12 lg:hidden">
+                  {/* Inline architectural preview thumbnail (visible across mobile & desktop) */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-white/12 lg:col-span-2">
                     <Image
                       src={img}
-                      alt={`${division.name} concept visual`}
+                      alt={`${division.name} architectural visual concept`}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 360px"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 220px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
-                  <span
-                    className={`text-sm font-medium tabular-nums transition-colors lg:col-span-2 ${
-                      isActive ? "text-[#E7C96D]" : "text-[#787E8A]"
-                    }`}
-                  >
-                    {division.index}
-                  </span>
-
-                  <h3
-                    className={`font-display text-[clamp(1.9rem,4vw,3.6rem)] font-semibold leading-none tracking-[-0.03em] transition-all duration-300 lg:col-span-5 ${
-                      isActive
-                        ? "translate-x-2 text-white"
-                        : "text-[#B8BEC9]/75 group-hover:translate-x-2 group-hover:text-white"
-                    }`}
-                  >
-                    {division.name}
-                  </h3>
-
                   <div className="lg:col-span-4">
+                    <span
+                      className={`text-xs font-medium tabular-nums transition-colors ${
+                        isActive ? "text-[#E7C96D]" : "text-[#787E8A]"
+                      }`}
+                    >
+                      {division.index}
+                    </span>
+                    <h3
+                      className={`mt-1.5 font-display text-[clamp(1.9rem,3.6vw,3.3rem)] font-semibold leading-none tracking-[-0.03em] transition-all duration-300 ${
+                        isActive
+                          ? "translate-x-1.5 text-white"
+                          : "text-[#B8BEC9]/80 group-hover:translate-x-1.5 group-hover:text-white"
+                      }`}
+                    >
+                      {division.name}
+                    </h3>
+                  </div>
+
+                  <div className="lg:col-span-5">
                     <p
                       className={`font-serif text-[15px] italic ${
                         isActive ? "text-[#E7C96D]" : "text-[#9A9FA8]"

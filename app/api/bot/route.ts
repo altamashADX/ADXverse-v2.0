@@ -3,6 +3,7 @@ import { botRequestSchema } from "@/lib/validation/bot";
 import { runAdxBot } from "@/lib/bot/orchestrator";
 import { checkRateLimit, getClientKey } from "@/lib/bot/rate-limit";
 import { ADXVERSE } from "@/lib/site";
+import { processEnquirySubmission } from "@/lib/server/enquiries";
 
 export const runtime = "nodejs";
 
@@ -45,39 +46,37 @@ export async function POST(req: NextRequest) {
 
     const referenceId = `ADX-BOT-${Date.now().toString(36).toUpperCase()}`;
 
-    // Optional forward to configured webhook or internal API (never expose secrets)
-    const webhookUrl = process.env.ADX_LEAD_WEBHOOK_URL?.trim();
-    let forwarded = false;
-    if (webhookUrl && webhookUrl.startsWith("https://")) {
-      try {
-        const res = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            referenceId,
-            channel: "adx-bot",
-            receivedAt: new Date().toISOString(),
-            ...lead,
-          }),
-        });
-        forwarded = res.ok;
-      } catch {
-        forwarded = false;
-      }
-    }
+    const result = await processEnquirySubmission({
+      referenceId,
+      receivedAt: new Date().toISOString(),
+      channel: "adx-bot",
+      name: lead.name,
+      company: lead.company || undefined,
+      email: lead.email || undefined,
+      phone: lead.phone || undefined,
+      division: lead.division || "multi-division",
+      location: lead.location || undefined,
+      requirement: lead.requirement,
+      source: "adx-bot",
+      consent: true,
+    });
 
     console.info("[ADX Bot Lead Handoff]", {
       referenceId,
       division: lead.division || "multi-division",
       hasEmail: Boolean(lead.email),
       hasPhone: Boolean(lead.phone),
-      forwarded,
+      savedToDb: result.savedToDb,
+      emailStatus: result.emailStatus,
+      webhookSent: result.webhookSent,
     });
 
     return NextResponse.json({
       ok: true,
       referenceId,
-      forwarded,
+      savedToDb: result.savedToDb,
+      emailStatus: result.emailStatus,
+      forwarded: result.webhookSent,
       message: `Thank you. Your enquiry (${referenceId}) has been recorded for the ADXverse team. For immediate assistance, you can also call or WhatsApp ${ADXVERSE.contact.phoneDisplay} or write to ${ADXVERSE.contact.publicEmail}.`,
     });
   }
