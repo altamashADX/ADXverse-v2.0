@@ -155,3 +155,49 @@ export function localBusinessSchema() {
     ],
   };
 }
+
+export function faqPageSchema(
+  items: ReadonlyArray<{ question: string; answer: string }>,
+  pagePath = "/",
+) {
+  const url = `${SITE_URL}${pagePath === "/" ? "/" : pagePath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faqpage`,
+    url,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function howToSchema(input: {
+  name: string;
+  description: string;
+  pagePath?: string;
+  steps: ReadonlyArray<{ name: string; text: string }>;
+}) {
+  const pagePath = input.pagePath ?? "/";
+  const url = `${SITE_URL}${pagePath === "/" ? "/" : pagePath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: input.name,
+    description: input.description,
+    url,
+    step: input.steps.map((step, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: step.name,
+      text: step.text,
+      url: `${url}#step-${idx + 1}`,
+    })),
+  };
+}

@@ -118,9 +118,9 @@ export function HeroSection() {
 
       {/* Quiet Editorial Top Context Line — no robotic monospace */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-14">
-        <p className="font-serif text-[15px] italic text-[#E7C96D]">
+        <div className="font-serif text-[15px] italic text-[#E7C96D]">
           Building Businesses. Creating Technology. Scaling Innovation.
-        </p>
+        </div>
         <span className="hidden text-[13px] font-light text-[#D4D8E0]/80 md:inline">
           Kolkata, India · Serving global clients
         </span>
@@ -137,10 +137,12 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-[15.5px] font-light leading-[1.72] text-[#E5E7EB] sm:text-[17px]">
-          AI automation, digital marketing, custom software, commercial signage
-          and interior design — delivered by five specialised divisions under
-          one accountable group.
+        <p className="mt-6 max-w-2xl text-[15px] font-light leading-[1.7] text-[#E5E7EB] sm:text-[16px]">
+          ADXverse is a technology, creativity and engineering group based at
+          170/1 AJC Bose Road, Kolkata 700014. Five equal divisions — ADX AI,
+          ADX Growth, ADX Digital, ADX Nexus and ADX Studios — deliver AI
+          automation, search visibility, custom software, signage and spatial
+          interiors. One accountable team serves Indian MSMEs and global clients.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-5">

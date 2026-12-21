@@ -161,6 +161,11 @@ export function Footer() {
                   llms.txt
                 </Link>
               </li>
+              <li>
+                <Link href="/llms-full.txt" className="transition-colors hover:text-white">
+                  llms-full.txt
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

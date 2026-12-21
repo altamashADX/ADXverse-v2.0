@@ -10,15 +10,71 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { INDUSTRIES } from "@/content/industries";
 import { INSIGHTS } from "@/content/insights";
 import { HOMEPAGE_FAQS } from "@/content/faqs";
-import { ADXVERSE } from "@/lib/site";
+import { ADXVERSE, SITE_URL } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageSchema, howToSchema } from "@/lib/schema/jsonld";
 
 export const metadata = buildMetadata({
-  title: "ADXverse | Building Businesses. Creating Technology. Scaling Innovation.",
+  title: "ADXverse | Technology, Branding, AI & Engineering in India",
   description:
-    "ADXverse is a technology, creativity and engineering group solving real commercial problems across five connected divisions: ADX AI, ADX Growth, ADX Digital, ADX Nexus and ADX Studios.",
+    "ADXverse is a five-division group delivering AI automation, growth, software, signage and interiors from Kolkata for Indian MSMEs and global clients.",
   path: "/",
 });
+
+const PUBLISHED_STANDARDS = [
+  {
+    name: "Core Web Vitals",
+    metric: "LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1",
+    detail:
+      "Google publishes these 75th-percentile performance thresholds for loading speed, responsiveness and visual stability.",
+    sourceLabel: "web.dev Core Web Vitals",
+    href: "https://web.dev/articles/vitals",
+  },
+  {
+    name: "Structured Entity Markup",
+    metric: "8 JSON-LD schema types",
+    detail:
+      "Machine-readable entity graphs follow Schema.org definitions so search and AI systems identify ADXverse accurately.",
+    sourceLabel: "Schema.org Vocabulary",
+    href: "https://schema.org/",
+  },
+  {
+    name: "Web Accessibility",
+    metric: "WCAG 2.2 Level AA",
+    detail:
+      "Layouts, keyboard focus rings, contrast ratios and reduced-motion preferences follow W3C accessibility guidelines.",
+    sourceLabel: "W3C WCAG 2.2",
+    href: "https://www.w3.org/TR/WCAG22/",
+  },
+  {
+    name: "Search Crawlability",
+    metric: "HTTP 301 canonical apex",
+    detail:
+      "All www traffic permanently redirects to the apex domain with a clean sitemap following Google Search Central guidance.",
+    sourceLabel: "Google Search Central",
+    href: "https://developers.google.com/search/docs",
+  },
+  {
+    name: "AI Discovery Protocol",
+    metric: "llms.txt + llms-full.txt + ai.txt",
+    detail:
+      "Structured plain-text reference files provide verified facts to AI search tools in line with the open llms.txt proposal.",
+    sourceLabel: "llmstxt.org Specification",
+    href: "https://llmstxt.org/",
+  },
+];
+
+const VERIFIED_FACTS_ROWS = [
+  { dimension: "Operating divisions", value: "5 equal-priority divisions", note: "ADX AI, ADX Growth, ADX Digital, ADX Nexus, ADX Studios" },
+  { dimension: "Future concepts", value: "3 non-operating options", note: "ADX Commerce, ADX Ventures and ADX Agri are not active" },
+  { dimension: "Industries served", value: "8 dedicated sector pages", note: "Manufacturing, retail, hospitality, real estate and more" },
+  { dimension: "Delivery blueprints", value: "5 documented architectures", note: "Verified client data publishes only after signed approval" },
+  { dimension: "Published guides", value: "6 editorial insights", note: "Covers automation, AEO/GEO, software, signage and design" },
+  { dimension: "Primary intake", value: "1 unified contact inbox", note: "contact@adxverse.com and +91 93303 88612" },
+  { dimension: "Office location", value: "Kolkata 700014, India", note: "170/1 AJC Bose Road, West Bengal" },
+  { dimension: "Canonical domain", value: "https://adxverse.com", note: "HTTP 301 redirect enforced from www.adxverse.com" },
+];
 
 const MARQUEE_WORDS = [
   "AI Systems",
@@ -58,8 +114,23 @@ const OPERATING_STAGES = [
 ];
 
 export default function HomePage() {
+  const homeSchemas = [
+    faqPageSchema(HOMEPAGE_FAQS, "/"),
+    howToSchema({
+      name: "How ADXverse Builds and Scales Commercial Systems",
+      description:
+        "ADXverse follows a four-stage operating model to turn immediate client problems into repeatable systems, proprietary products and scalable platforms.",
+      pagePath: "/",
+      steps: OPERATING_STAGES.map((stage) => ({
+        name: `${stage.label}: ${stage.headline}`,
+        text: stage.body,
+      })),
+    }),
+  ];
+
   return (
     <div>
+      <JsonLd data={homeSchemas} />
       {/* 00 · FULL-BLEED ARCHITECTURAL HERO + FLOATING GOLD EMBERS */}
       <HeroSection />
 
@@ -135,7 +206,7 @@ export default function HomePage() {
             <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-7">
               {OPERATING_STAGES.map((stage, i) => (
                 <ScrollReveal key={stage.index} delay={i * 0.05}>
-                  <div className="border-t border-[#0A0A0C]/20 pt-5">
+                  <div id={`step-${i + 1}`} className="scroll-mt-24 border-t border-[#0A0A0C]/20 pt-5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium tabular-nums text-[#7D6110]">{stage.index}</span>
                       <span className="font-serif text-sm italic text-[#666A73]">{stage.label}</span>
@@ -298,36 +369,57 @@ export default function HomePage() {
 
           <div className="mt-24 grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-serif text-base italic text-[#7D6110]">
-                Entity record
+              <h2 className="font-serif text-base italic text-[#7D6110]">
+                ADXverse at a glance — verified facts
+              </h2>
+              <p className="mt-3 text-xs leading-[1.68] text-[#464A52]">
+                Every figure below reflects the live structure of{" "}
+                <a
+                  href={`${SITE_URL}/`}
+                  className="underline decoration-[#7D6110]/50 underline-offset-2 hover:text-[#7D6110]"
+                >
+                  adxverse.com
+                </a>
+                . We publish zero unverified client claims or fabricated metrics.
               </p>
-              <dl className="mt-5 border-t border-[#0A0A0C]/15 text-sm">
-                {[
-                  { k: "Group", v: ADXVERSE.name },
-                  { k: "Base", v: ADXVERSE.contact.address.full },
-                  { k: "Direct", v: ADXVERSE.contact.phoneDisplay },
-                  { k: "Email", v: ADXVERSE.contact.publicEmail },
-                  { k: "Reach", v: "Kolkata · Eastern India · Global" },
-                ].map((row) => (
-                  <div
-                    key={row.k}
-                    className="flex items-baseline justify-between gap-6 border-b border-[#0A0A0C]/15 py-3.5"
-                  >
-                    <dt className="text-xs font-medium text-[#666A73]">
-                      {row.k}
-                    </dt>
-                    <dd className="text-right font-medium tabular-nums text-[#0A0A0C]">
-                      {row.v}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-5 overflow-x-auto border-t border-[#0A0A0C]/15">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#0A0A0C]/15 text-[#666A73]">
+                      <th scope="col" className="py-2.5 pr-3 font-medium">
+                        Dimension
+                      </th>
+                      <th scope="col" className="py-2.5 pr-3 font-medium">
+                        Verified value
+                      </th>
+                      <th scope="col" className="hidden py-2.5 font-medium sm:table-cell">
+                        Scope note
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {VERIFIED_FACTS_ROWS.map((row) => (
+                      <tr key={row.dimension} className="border-b border-[#0A0A0C]/12">
+                        <th scope="row" className="py-3 pr-3 font-normal text-[#464A52]">
+                          {row.dimension}
+                        </th>
+                        <td className="py-3 pr-3 font-medium tabular-nums text-[#0A0A0C]">
+                          {row.value}
+                        </td>
+                        <td className="hidden py-3 text-[#666A73] sm:table-cell">
+                          {row.note}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
-              <p className="font-serif text-base italic text-[#7D6110]">
-                Frequently asked
-              </p>
+              <h2 className="font-serif text-base italic text-[#7D6110]">
+                Frequently asked questions
+              </h2>
               <div className="mt-6 border-t border-[#0A0A0C]/15">
                 {HOMEPAGE_FAQS.map((faq) => (
                   <details
@@ -347,6 +439,53 @@ export default function HomePage() {
                   </details>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Engineering & Discovery Benchmarks (Real External Primary Sources) */}
+          <div className="mt-20 border-t border-[#0A0A0C]/15 pt-12">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
+              <div>
+                <p className="font-serif text-base italic text-[#7D6110]">
+                  Technical standards &amp; benchmarks
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-[#0A0A0C] sm:text-3xl">
+                  Built against published web standards.
+                </h2>
+              </div>
+              <p className="max-w-md text-xs leading-[1.68] text-[#464A52]">
+                Our web engineering follows measurable industry thresholds from
+                Google, W3C and Schema.org rather than vague agency promises.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+              {PUBLISHED_STANDARDS.map((std) => (
+                <div
+                  key={std.name}
+                  className="flex flex-col justify-between border-t border-[#0A0A0C]/18 pt-4"
+                >
+                  <div>
+                    <p className="text-xs font-semibold tabular-nums text-[#7D6110]">
+                      {std.metric}
+                    </p>
+                    <h3 className="mt-2 font-display text-base font-medium text-[#0A0A0C]">
+                      {std.name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-[1.65] text-[#464A52]">
+                      {std.detail}
+                    </p>
+                  </div>
+                  <a
+                    href={std.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#0A0A0C] underline decoration-[#7D6110]/50 underline-offset-2 hover:text-[#7D6110]"
+                  >
+                    <span>{std.sourceLabel}</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden />
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </div>

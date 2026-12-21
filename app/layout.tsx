@@ -52,10 +52,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ADXverse | Building Businesses. Creating Technology. Scaling Innovation.",
+    default: "ADXverse | Technology, Branding, AI & Engineering in India",
     template: "%s",
   },
-  description: ADXVERSE.description,
+  description:
+    "ADXverse is a five-division group delivering AI automation, growth, software, signage and interiors from Kolkata for Indian MSMEs and global clients.",
   applicationName: ADXVERSE.name,
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
