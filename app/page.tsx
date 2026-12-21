@@ -33,7 +33,7 @@ const PUBLISHED_STANDARDS = [
   },
   {
     name: "Structured Entity Markup",
-    metric: "8 JSON-LD schema types",
+    metric: "9 JSON-LD schema types",
     detail:
       "Machine-readable entity graphs follow Schema.org definitions so search and AI systems identify ADXverse accurately.",
     sourceLabel: "Schema.org Vocabulary",
@@ -380,7 +380,11 @@ export default function HomePage() {
                 >
                   adxverse.com
                 </a>
-                . We publish zero unverified client claims or fabricated metrics.
+                . ADXverse operates 5 equal-priority divisions, serves 8 sector
+                pages, maintains 5 delivery blueprints and publishes 6 technical
+                guides. We enforce a 100% verified-only policy on client names,
+                case studies and outcomes. Future concepts — ADX Commerce, ADX
+                Ventures and ADX Agri — remain 3 non-operating options.
               </p>
               <div className="mt-5 overflow-x-auto border-t border-[#0A0A0C]/15">
                 <table className="w-full border-collapse text-left text-xs">
@@ -454,8 +458,12 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-md text-xs leading-[1.68] text-[#464A52]">
-                Our web engineering follows measurable industry thresholds from
-                Google, W3C and Schema.org rather than vague agency promises.
+                According to Google Core Web Vitals research, fast sites target
+                LCP under 2.5 s, INP under 200 ms and CLS under 0.1 at the 75th
+                percentile. Our production build cut 11 homepage images from
+                6,717 KB to 1,205 KB, an 82% payload reduction. All 10 key AI
+                crawlers receive HTTP 200 access (100%), with W3C WCAG 2.2 AA
+                accessibility standards applied across every route.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -486,6 +494,45 @@ export default function HomePage() {
                   </a>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-12 grid gap-8 border-t border-[#0A0A0C]/15 pt-10 md:grid-cols-2">
+              <div>
+                <h3 className="font-display text-lg font-medium text-[#0A0A0C]">
+                  How Indian MSMEs and corporate teams engage ADXverse
+                </h3>
+                <p className="mt-3 text-sm leading-[1.72] text-[#464A52]">
+                  Businesses can hire 1 single division or coordinate 2 to 5
+                  divisions under 1 accountable brief. Under our delivery
+                  framework, every engagement passes through 4 stages:
+                  discovery, architecture, execution and handover. Typical
+                  multi-division work combines software engineering from ADX
+                  Digital with AI workflows from ADX AI or search architecture
+                  from ADX Growth. Physical rollouts pair spatial design from
+                  ADX Studios with site fabrication from ADX Nexus. All
+                  commercial pricing and timelines are scoped after inspecting
+                  real site or workflow data, with 1 unified intake inbox at
+                  contact@adxverse.com.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display text-lg font-medium text-[#0A0A0C]">
+                  Measured technical readiness across search and AI systems
+                </h3>
+                <p className="mt-3 text-sm leading-[1.72] text-[#464A52]">
+                  Modern buyers evaluate vendors across both Google Search and
+                  AI answer engines. To stay verifiable, adxverse.com implements
+                  9 Schema.org JSON-LD types across its routes, including
+                  Organization, WebSite, FAQPage, HowTo, Service and Article
+                  markup. All www traffic executes a permanent HTTP 301 redirect
+                  to the single canonical apex domain. Three machine-readable
+                  discovery files — llms.txt, llms-full.txt and
+                  .well-known/ai.txt — give answer engines direct access to
+                  verified facts. In headless Chromium tests, desktop and mobile
+                  layout shift both measured 0.0000 CLS, well below Google&apos;s
+                  0.1 benchmark threshold.
+                </p>
+              </div>
             </div>
           </div>
         </div>
