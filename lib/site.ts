@@ -94,10 +94,17 @@ export const ADXVERSE = {
         "https://www.google.com/maps/search/?api=1&query=170%2F1%20AJC%20Bose%20Road%2C%20Kolkata%20700014",
     },
   },
-  // Verified social URLs are populated solely via environment configuration.
+  // Verified social URLs — populated from confirmed profiles and overridable via env.
   social: {
-    linkedin: normalizeHttpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
-    instagram: normalizeHttpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    linkedin:
+      normalizeHttpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL) ??
+      "https://www.linkedin.com/in/md-altamash-asgar/",
+    instagram:
+      normalizeHttpsUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://www.instagram.com/official.adxverse/",
+    facebook:
+      normalizeHttpsUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL) ??
+      "https://www.facebook.com/profile.php?id=61589451527359",
     youtube: normalizeHttpsUrl(process.env.NEXT_PUBLIC_YOUTUBE_URL),
     gbp: normalizeHttpsUrl(process.env.NEXT_PUBLIC_GBP_URL),
   },
@@ -105,8 +112,9 @@ export const ADXVERSE = {
 
 export function getVerifiedSameAs(): string[] {
   return [
-    ADXVERSE.social.linkedin,
     ADXVERSE.social.instagram,
+    ADXVERSE.social.facebook,
+    ADXVERSE.social.linkedin,
     ADXVERSE.social.youtube,
   ].filter((url): url is string => Boolean(url));
 }

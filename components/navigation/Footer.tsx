@@ -181,6 +181,42 @@ export function Footer() {
                   llms-full.txt
                 </Link>
               </li>
+              {ADXVERSE.social.instagram && (
+                <li>
+                  <a
+                    href={ADXVERSE.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Instagram
+                  </a>
+                </li>
+              )}
+              {ADXVERSE.social.facebook && (
+                <li>
+                  <a
+                    href={ADXVERSE.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Facebook
+                  </a>
+                </li>
+              )}
+              {ADXVERSE.social.linkedin && (
+                <li>
+                  <a
+                    href={ADXVERSE.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

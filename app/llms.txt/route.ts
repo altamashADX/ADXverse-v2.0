@@ -55,6 +55,9 @@ ${SITE_URL}/contact
 - Address: ${ADXVERSE.contact.address.full}
 - Telephone & WhatsApp: ${ADXVERSE.contact.phoneDisplay}
 - Email: ${ADXVERSE.contact.publicEmail}
+- Instagram: ${ADXVERSE.social.instagram}
+- Facebook: ${ADXVERSE.social.facebook}
+- LinkedIn (Founder / Contact): ${ADXVERSE.social.linkedin}
 
 ## Geographic focus
 Initially Kolkata and Eastern India (starting with Indian MSMEs), with broader Indian and international ambition.

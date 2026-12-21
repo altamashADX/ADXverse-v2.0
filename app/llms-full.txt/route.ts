@@ -63,6 +63,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
 - Address: ${ADXVERSE.contact.address.full}
 - Telephone & WhatsApp: ${ADXVERSE.contact.phoneDisplay}
 - Primary intake email: ${ADXVERSE.contact.publicEmail}
+- Instagram (official): ${ADXVERSE.social.instagram}
+- Facebook (official): ${ADXVERSE.social.facebook}
+- LinkedIn (Founder / Contact): ${ADXVERSE.social.linkedin}
 - Geographic focus: Initially Kolkata and Eastern India (starting with Indian MSMEs), serving clients across India and globally.
 
 ## 2. Four-Stage Operating Model
